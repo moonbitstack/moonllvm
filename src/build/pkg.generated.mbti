@@ -1,0 +1,133 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonllvm/build"
+
+import {
+  "moonbitstack/moonllvm/ir",
+  "moonbitstack/moonstl/seq",
+}
+
+// Values
+pub fn agg_val(@ir.Operand) -> Value[AggVal]
+
+pub fn align_up(Int64, Int64) -> Int64
+
+pub fn float_val(@ir.Operand) -> Value[FloatVal]
+
+pub fn fn_val(@ir.Operand) -> Value[FnVal]
+
+pub fn int_val(@ir.Operand) -> Value[IntVal]
+
+pub fn ptr_val(@ir.Operand) -> Value[PtrVal]
+
+pub fn vec_val(@ir.Operand) -> Value[VecVal]
+
+// Errors
+
+// Types and methods
+pub(all) struct AggVal {
+}
+
+pub(all) struct AlignSpec {
+  abi : Int32
+  pref : Int32
+}
+
+pub(all) struct ConstFolder {
+}
+pub fn ConstFolder::new() -> Self
+pub impl ValueFold for ConstFolder
+
+pub struct Context {
+  types : @ir.TypeTable
+  modules : @seq.Arena[@ir.Module]
+}
+pub fn Context::create_module(Self, String, datalayout? : String, target_triple? : String) -> @ir.Module
+pub fn Context::f32_const(Self, Float) -> Value[FloatVal]
+pub fn Context::f64_const(Self, Double) -> Value[FloatVal]
+pub fn Context::i1_const(Self, Bool) -> Value[IntVal]
+pub fn Context::i32_const(Self, Int32) -> Value[IntVal]
+pub fn Context::i64_const(Self, Int64) -> Value[IntVal]
+pub fn Context::i8_const(Self, Int32) -> Value[IntVal]
+pub fn Context::new() -> Self
+pub fn Context::null_ptr(Self, addrspace? : Int32) -> Value[PtrVal]
+
+pub(all) struct DataLayout {
+  little_endian : Bool
+  raw : String
+  ptr_bits : Map[Int32, Int32]
+  ptr_align : Map[Int32, AlignSpec]
+  int_align : Map[Int32, AlignSpec]
+  fp_align : Map[Int32, AlignSpec]
+  vec_align : Map[Int32, AlignSpec]
+  agg_align : AlignSpec
+  stack_align : Int32
+}
+pub fn DataLayout::aarch64_darwin() -> Self
+pub fn DataLayout::abi_align(Self, @ir.LlvmType, types? : @ir.TypeTable) -> Int64
+pub fn DataLayout::alloc_size(Self, @ir.LlvmType, types? : @ir.TypeTable) -> Int64
+pub fn DataLayout::bit_size(Self, @ir.LlvmType, types? : @ir.TypeTable) -> Int64
+pub fn DataLayout::parse(String) -> Self
+pub fn DataLayout::riscv64_linux() -> Self
+pub fn DataLayout::store_size(Self, @ir.LlvmType, types? : @ir.TypeTable) -> Int64
+pub fn DataLayout::struct_offsets(Self, Array[@ir.LlvmType], Bool, types? : @ir.TypeTable) -> Array[Int64]
+pub fn DataLayout::wasm32_unknown() -> Self
+pub fn DataLayout::x86_64_linux() -> Self
+
+pub(all) struct FloatVal {
+}
+
+pub(all) struct FnVal {
+}
+
+pub(all) struct IntVal {
+}
+
+pub struct IrBuilder {
+  mut func : @ir.Func?
+  mut block : @ir.Block?
+  folder : ConstFolder
+  fold_enabled : Bool
+}
+pub fn IrBuilder::build_add(Self, Value[IntVal], Value[IntVal], nsw? : Bool, nuw? : Bool, name? : String) -> Value[IntVal]
+pub fn IrBuilder::build_alloca(Self, @ir.LlvmType, align? : Int32, name? : String) -> Value[PtrVal]
+pub fn IrBuilder::build_br(Self, String) -> Unit
+pub fn IrBuilder::build_call(Self, @ir.LlvmType, @ir.Operand, Array[@ir.Operand], cc? : @ir.CallConv, tail? : Bool, name? : String) -> @ir.Operand
+pub fn IrBuilder::build_cast(Self, @ir.CastOp, @ir.Operand, @ir.LlvmType, name? : String) -> @ir.Operand
+pub fn IrBuilder::build_cond_br(Self, Value[IntVal], String, String) -> Unit
+pub fn IrBuilder::build_fbin(Self, @ir.BinOp, Value[FloatVal], Value[FloatVal], fmf? : @ir.FastMath, name? : String) -> Value[FloatVal]
+pub fn IrBuilder::build_freeze(Self, @ir.Operand, name? : String) -> @ir.Operand
+pub fn IrBuilder::build_gep(Self, @ir.LlvmType, Value[PtrVal], Array[@ir.Operand], inbounds? : Bool, name? : String) -> Value[PtrVal]
+pub fn IrBuilder::build_icmp(Self, @ir.ICmpPred, Value[IntVal], Value[IntVal], name? : String) -> Value[IntVal]
+pub fn IrBuilder::build_int_bin(Self, @ir.BinOp, Value[IntVal], Value[IntVal], flags? : @ir.IntFlags, name? : String) -> Value[IntVal]
+pub fn IrBuilder::build_load(Self, @ir.LlvmType, Value[PtrVal], align? : Int32, volatile_? : Bool, name? : String) -> @ir.Operand
+pub fn IrBuilder::build_mul(Self, Value[IntVal], Value[IntVal], nsw? : Bool, nuw? : Bool, name? : String) -> Value[IntVal]
+pub fn IrBuilder::build_phi(Self, @ir.LlvmType, Array[@ir.PhiEdge], name? : String) -> @ir.Operand
+pub fn IrBuilder::build_ret(Self, @ir.Operand?) -> Unit
+pub fn IrBuilder::build_select(Self, Value[IntVal], @ir.Operand, @ir.Operand, name? : String) -> @ir.Operand
+pub fn IrBuilder::build_store(Self, @ir.Operand, Value[PtrVal], align? : Int32, volatile_? : Bool) -> Unit
+pub fn IrBuilder::build_sub(Self, Value[IntVal], Value[IntVal], nsw? : Bool, nuw? : Bool, name? : String) -> Value[IntVal]
+pub fn IrBuilder::build_unreachable(Self) -> Unit
+pub fn IrBuilder::new(fold_enabled? : Bool) -> Self
+pub fn IrBuilder::position_at_end(Self, @ir.Func, @ir.Block) -> Unit
+
+pub(all) struct PtrVal {
+}
+
+pub(all) struct Value[K] {
+  op : @ir.Operand
+  _marker : K
+}
+pub fn[K] Value::operand(Self[K]) -> @ir.Operand
+pub fn[K] Value::ty(Self[K]) -> @ir.LlvmType
+
+pub(all) struct VecVal {
+}
+
+// Type aliases
+
+// Traits
+pub(open) trait ValueFold {
+  fn fold_int_bin(Self, @ir.BinOp, @ir.LlvmType, Int64, Int64, @ir.IntFlags) -> @ir.Const?
+  fn fold_icmp(Self, @ir.ICmpPred, @ir.LlvmType, Int64, Int64) -> @ir.Const?
+  fn fold_fbin(Self, @ir.BinOp, @ir.LlvmType, Double, Double) -> @ir.Const?
+}

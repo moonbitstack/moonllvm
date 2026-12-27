@@ -1,0 +1,52 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonllvm/pass"
+
+import {
+  "moonbitstack/moonllvm/capi",
+  "moonbitstack/moonllvm/ir",
+}
+
+// Values
+pub fn apply_rewrite(@ir.Module, &IrRewrite) -> Int32
+
+pub fn canonicalize_module(@ir.Module) -> Int32
+
+pub fn run_passes(@ir.Module, PassPipeline, lib_path? : String) -> String raise @capi.CapiError
+
+pub fn run_passes_ir(String, PassPipeline, triple? : String, lib_path? : String) -> String raise @capi.CapiError
+
+// Errors
+
+// Types and methods
+pub(all) struct CanonPass {
+}
+pub fn CanonPass::new() -> Self
+pub impl IrRewrite for CanonPass
+
+pub(all) enum OptLevel {
+  O0
+  O1
+  O2
+  O3
+  Os
+  Oz
+}
+pub fn OptLevel::to_pipeline(Self) -> String
+
+pub(all) struct PassPipeline {
+  spec : String
+  verify_each : Bool
+  loop_vectorize : Bool
+  slp_vectorize : Bool
+  unroll_loops : Bool
+}
+pub fn PassPipeline::custom(String) -> Self
+pub fn PassPipeline::preset(OptLevel) -> Self
+
+// Type aliases
+
+// Traits
+pub(open) trait IrRewrite {
+  fn name(Self) -> String
+  fn rewrite_func(Self, @ir.Func) -> Bool
+}

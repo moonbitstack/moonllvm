@@ -1,0 +1,5 @@
+import {
+  "moonbitstack/moonllvm",
+}
+
+pkgtype(kind: "executable")

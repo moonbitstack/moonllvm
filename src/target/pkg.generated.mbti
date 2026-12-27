@@ -1,0 +1,81 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonllvm/target"
+
+import {
+  "moonbitstack/moonllvm/capi",
+  "moonbitstack/moonllvm/ir",
+}
+
+// Values
+pub fn detect_object_format(Bytes) -> String
+
+pub fn host_cpu_features(lib_path? : String) -> String
+
+pub fn host_cpu_name(lib_path? : String) -> String
+
+pub fn host_triple(lib_path? : String) -> String
+
+pub fn link_modules(@ir.Module, @ir.Module) -> Unit
+
+pub fn supported_triples() -> Array[String]
+
+// Errors
+
+// Types and methods
+pub(all) struct BinarySection {
+  name : String
+  address : UInt64
+  size : UInt64
+}
+
+pub(all) enum CodeModel {
+  Default
+  JitDefault
+  Tiny
+  Small
+  Kernel
+  Medium
+  Large
+}
+
+pub(all) struct DisasmInst {
+  address : UInt64
+  size : Int32
+  mnemonic : String
+}
+
+pub(all) struct Disassembler {
+  triple : String
+  cpu : String
+  features : String
+}
+pub fn Disassembler::disasm(Self, Bytes, pc? : UInt64, lib_path? : String) -> Array[DisasmInst] raise @capi.CapiError
+pub fn Disassembler::new(String, cpu? : String, features? : String) -> Self
+
+pub(all) enum EmitKind {
+  AssemblyFile
+  ObjectFile
+}
+
+pub(all) enum RelocMode {
+  Default
+  Static
+  Pic
+  DynamicNoPic
+}
+
+pub(all) struct TargetMachine {
+  triple : String
+  cpu : String
+  features : String
+  reloc : RelocMode
+  code_model : CodeModel
+  opt_level : Int32
+}
+pub fn TargetMachine::emit_ir_to_bytes(Self, String, EmitKind, lib_path? : String) -> Bytes raise @capi.CapiError
+pub fn TargetMachine::emit_to_bytes(Self, @ir.Module, EmitKind, lib_path? : String) -> Bytes raise @capi.CapiError
+pub fn TargetMachine::new(String, cpu? : String, features? : String, reloc? : RelocMode, code_model? : CodeModel, opt_level? : Int32) -> Self
+
+// Type aliases
+
+// Traits

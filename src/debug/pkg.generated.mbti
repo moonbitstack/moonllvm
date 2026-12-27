@@ -1,0 +1,92 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonllvm/debug"
+
+import {
+  "moonbitstack/moonllvm/ir",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub(all) struct DiBasicType {
+  id : Int32
+  name : String
+  size_bits : Int64
+  encoding : Int32
+}
+
+pub struct DiBuilder {
+  module_ : @ir.Module
+  mut cu_id : Int32?
+}
+pub fn DiBuilder::create_basic_type(Self, String, Int64, encoding? : Int32) -> DiBasicType
+pub fn DiBuilder::create_compile_unit(Self, DiFile, producer? : String, language? : Int32, optimized? : Bool) -> DiCompileUnit
+pub fn DiBuilder::create_expression(Self, ops? : Array[Int64]) -> DiExpression
+pub fn DiBuilder::create_file(Self, String, String) -> DiFile
+pub fn DiBuilder::create_lexical_block(Self, Int32, DiFile, Int32, Int32) -> DiLexicalBlock
+pub fn DiBuilder::create_local_var(Self, String, Int32, DiFile, Int32, DiBasicType, arg_index? : Int32) -> DiLocalVar
+pub fn DiBuilder::create_location(Self, Int32, Int32, Int32) -> DiLocation
+pub fn DiBuilder::create_subprogram(Self, String, DiFile, Int32, DiCompileUnit, linkage_name? : String) -> DiSubprogram
+pub fn DiBuilder::emit_dbg_declare(Self, @ir.Block, @ir.Operand, DiLocalVar, DiExpression, DiLocation) -> Unit
+pub fn DiBuilder::emit_dbg_value(Self, @ir.Block, @ir.Operand, DiLocalVar, DiExpression, DiLocation) -> Unit
+pub fn DiBuilder::finalize(Self) -> Unit
+pub fn DiBuilder::new(@ir.Module) -> Self
+
+pub(all) struct DiCompileUnit {
+  id : Int32
+  language : Int32
+  file_id : Int32
+  producer : String
+  optimized : Bool
+}
+
+pub(all) struct DiExpression {
+  id : Int32
+  ops : Array[Int64]
+}
+
+pub(all) struct DiFile {
+  id : Int32
+  filename : String
+  directory : String
+}
+
+pub(all) struct DiLexicalBlock {
+  id : Int32
+  scope_id : Int32
+  file_id : Int32
+  line : Int32
+  col : Int32
+}
+
+pub(all) struct DiLocalVar {
+  id : Int32
+  name : String
+  scope_id : Int32
+  file_id : Int32
+  line : Int32
+  type_id : Int32
+  arg_index : Int32
+}
+
+pub(all) struct DiLocation {
+  id : Int32
+  line : Int32
+  col : Int32
+  scope_id : Int32
+}
+
+pub(all) struct DiSubprogram {
+  id : Int32
+  name : String
+  linkage_name : String
+  file_id : Int32
+  line : Int32
+  unit_id : Int32
+}
+
+// Type aliases
+
+// Traits

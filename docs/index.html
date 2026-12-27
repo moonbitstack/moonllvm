@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>moonllvm — MoonBit LLVM 21 IR &amp; Bitcode</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 8v8h4M14 8l2 8 2-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>moonllvm v0.0.1</span>
+    </a>
+    <nav>
+      <a class="active" href="index.html" data-en="Overview" data-zh="概览">Overview</a>
+      <a href="api.html" data-en="API" data-zh="接口">API</a>
+      <a href="showcase.html" data-en="Showcase" data-zh="示例">Showcase</a>
+      <button id="theme-btn" type="button">Theme: system</button>
+      <button id="lang-btn" type="button">ZH</button>
+    </nav>
+  </header>
+  <main>
+    <section class="card">
+      <h1 data-en="Pure MoonBit LLVM 21 IR, Bitcode &amp; Optional libLLVM" data-zh="纯 MoonBit LLVM 21 IR、位流与可选动态 libLLVM">Pure MoonBit LLVM 21 IR, Bitcode &amp; Optional libLLVM</h1>
+      <p class="muted" data-en="Four-target pure core (wasm, wasm-gc, js, native) paired with zero-hardlink optional runtime libLLVM-18..21+ bindings." data-zh="四目标纯 MoonBit 内核（wasm、wasm-gc、js、native），配零硬链可选运行期 libLLVM-18..21+ 绑定。">Four-target pure core (wasm, wasm-gc, js, native) paired with zero-hardlink optional runtime libLLVM-18..21+ bindings.</p>
+    </section>
+    <section class="card">
+      <h2 data-en="12 Subpackages" data-zh="12 个子包">12 Subpackages</h2>
+      <table>
+        <thead><tr><th>Package</th><th>Responsibility</th></tr></thead>
+        <tbody><tr><td><code>root</code></td><td>Unified facade, LlvmConfig, BitcodeLimits, LlvmError</td></tr>
+<tr><td><code>ir</code></td><td>Modern LLVM 21 types, opaque pointers, scalable vectors, 65+ instructions, intrinsics</td></tr>
+<tr><td><code>build</code></td><td>Arena Context, phantom Value[K], IrBuilder, ValueFold, pure DataLayout</td></tr>
+<tr><td><code>asm</code></td><td>moonpsec-backed .ll lexer, parse_ll, deterministic print_ll</td></tr>
+<tr><td><code>bitcode</code></td><td>moonvar-backed Bitstream (BitStream), write_bc, parse_bc</td></tr>
+<tr><td><code>debug</code></td><td>DWARF v5 DiBuilder and LLVM 19+ #dbg_value/#dbg_declare records</td></tr>
+<tr><td><code>verify</code></td><td>Cooper-Harvey-Kennedy DomTree and SSA/phi/terminator verifier</td></tr>
+<tr><td><code>capi</code></td><td>Zero-hardlink runtime libLLVM probe, ContextRef/ModuleRef, bridge</td></tr>
+<tr><td><code>pass</code></td><td>IrRewrite canonicalizer and New Pass Manager PassPipeline</td></tr>
+<tr><td><code>target</code></td><td>TargetMachine, link_modules, MC Disassembler, object magic detection</td></tr>
+<tr><td><code>orc</code></td><td>ORC v2 LLJIT, SymbolResolver, ObjectMemory</td></tr>
+<tr><td><code>laws</code></td><td>13 Z3-proved moon prove formal laws</td></tr></tbody>
+      </table>
+    </section>
+  </main>
+  <footer>moonbitstack/moonllvm · Apache-2.0</footer>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,620 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonllvm/ir"
+
+import {
+  "moonbitstack/moonnum/fp",
+}
+
+// Values
+pub fn i128_ty() -> LlvmType
+
+pub fn i16_ty() -> LlvmType
+
+pub fn i1_ty() -> LlvmType
+
+pub fn i32_ty() -> LlvmType
+
+pub fn i64_ty() -> LlvmType
+
+pub fn i8_ty() -> LlvmType
+
+pub fn int_ty(Int32) -> LlvmType
+
+pub fn intrinsic_name(Intrinsic, Array[LlvmType]) -> String
+
+pub fn intrinsic_sig(Intrinsic, LlvmType) -> LlvmType
+
+pub fn ptr_ty(addrspace? : Int32) -> LlvmType
+
+// Errors
+
+// Types and methods
+pub(all) struct Alias {
+  name : String
+  value_ty : LlvmType
+  linkage : Linkage
+  aliasee : Const
+}
+
+pub(all) enum AtomicOrder {
+  NotAtomic
+  Unordered
+  Monotonic
+  Acquire
+  Release
+  AcqRel
+  SeqCst
+}
+pub fn AtomicOrder::rank(Self) -> Int32
+pub fn AtomicOrder::to_ll(Self) -> String
+
+pub(all) enum AtomicRmwOp {
+  Xchg
+  Add
+  Sub
+  And
+  Nand
+  Or
+  Xor
+  Max
+  Min
+  UMax
+  UMin
+  FAdd
+  FSub
+  FMax
+  FMin
+}
+pub fn AtomicRmwOp::to_ll(Self) -> String
+
+pub(all) enum Attr {
+  AlwaysInline
+  NoInline
+  OptNone
+  OptSize
+  MinSize
+  NoUnwind
+  ReadNone
+  ReadOnly
+  WriteOnly
+  NoReturn
+  NoAlias
+  NonNull
+  NoCapture
+  SignExt
+  ZeroExt
+  InReg
+  ByVal(LlvmType)
+  SRet(LlvmType)
+  Align(Int32)
+  Dereferenceable(Int64)
+  NoUndef
+  Cold
+  Hot
+  Memory(String)
+  StringAttr(String, String)
+  CustomAttr(String)
+}
+pub fn Attr::to_ll(Self) -> String
+
+pub(all) struct AttrGroup {
+  id : Int32
+  attrs : AttrSet
+}
+
+pub(all) struct AttrSet {
+  attrs : Array[Attr]
+}
+pub fn AttrSet::empty() -> Self
+pub fn AttrSet::is_empty(Self) -> Bool
+pub fn AttrSet::of(Array[Attr]) -> Self
+pub fn AttrSet::push(Self, Attr) -> Unit
+pub fn AttrSet::to_ll(Self) -> String
+
+pub(all) enum BinOp {
+  Add
+  Sub
+  Mul
+  UDiv
+  SDiv
+  URem
+  SRem
+  Shl
+  LShr
+  AShr
+  And
+  Or
+  Xor
+  FAdd
+  FSub
+  FMul
+  FDiv
+  FRem
+}
+pub fn BinOp::to_ll(Self) -> String
+
+pub(all) struct Block {
+  label : String
+  insts : Array[Inst]
+}
+pub fn Block::iter(Self) -> Iter[Inst]
+pub fn Block::new(String) -> Self
+pub fn Block::push(Self, Inst) -> Unit
+pub fn Block::terminator(Self) -> Inst?
+
+pub(all) enum CallConv {
+  C
+  Fast
+  Cold
+  Tail
+  Swift
+  PreserveMost
+  PreserveAll
+  X86VectorCall
+  SpirKernel
+  PtxKernel
+  Custom(Int32)
+}
+pub fn CallConv::to_ll(Self) -> String
+pub impl Eq for CallConv
+
+pub(all) enum CastOp {
+  Trunc
+  ZExt
+  SExt
+  FpToUi
+  FpToSi
+  UiToFp
+  SiToFp
+  FpTrunc
+  FpExt
+  PtrToInt
+  IntToPtr
+  BitCast
+  AddrSpaceCast
+}
+pub fn CastOp::to_ll(Self) -> String
+
+pub(all) struct Comdat {
+  name : String
+  kind : ComdatKind
+}
+
+pub(all) enum ComdatKind {
+  Any
+  ExactMatch
+  Largest
+  NoDeduplicate
+  SameSize
+}
+pub fn ComdatKind::to_ll(Self) -> String
+
+pub(all) enum Const {
+  Int(LlvmType, Int64)
+  BigInt(LlvmType, String)
+  Fp(FpVal)
+  Null(LlvmType)
+  ZeroInit(LlvmType)
+  Undef(LlvmType)
+  Poison(LlvmType)
+  Array(LlvmType, Array[Const])
+  Struct(LlvmType, Array[Const], Bool)
+  Vector(LlvmType, Array[Const])
+  GlobalRef(LlvmType, String)
+  ConstCast(CastOp, Const, LlvmType)
+  ConstGep(LlvmType, Const, Array[Const], Bool)
+}
+pub fn Const::f32(Float) -> Self
+pub fn Const::f64(Double) -> Self
+pub fn Const::i1(Bool) -> Self
+pub fn Const::i32(Int32) -> Self
+pub fn Const::i64(Int64) -> Self
+pub fn Const::i8(Int32) -> Self
+pub fn Const::to_ll(Self) -> String
+pub fn Const::ty(Self) -> LlvmType
+
+pub(all) struct DbgInfo {
+  var_meta : Int32
+  expr_meta : Int32
+  loc_meta : Int32
+}
+
+pub(all) enum DllStorage {
+  None
+  Import
+  Export
+}
+pub fn DllStorage::to_ll(Self) -> String
+
+pub(all) enum FCmpPred {
+  False
+  OEq
+  OGt
+  OGe
+  OLt
+  OLe
+  ONe
+  Ord
+  UEq
+  UGt
+  UGe
+  ULt
+  ULe
+  UNe
+  Uno
+  True
+}
+pub fn FCmpPred::to_ll(Self) -> String
+
+pub(all) struct FastMath {
+  nnan : Bool
+  ninf : Bool
+  nsz : Bool
+  arcp : Bool
+  contract : Bool
+  afn : Bool
+  reassoc : Bool
+}
+pub fn FastMath::fast() -> Self
+pub fn FastMath::is_fast(Self) -> Bool
+pub fn FastMath::none() -> Self
+pub fn FastMath::to_ll(Self) -> String
+
+pub(all) struct FpVal {
+  ty : LlvmType
+  bits_lo : UInt64
+  bits_hi : UInt64
+}
+pub fn FpVal::from_bf16(@fp.Bf16) -> Self
+pub fn FpVal::from_bits(LlvmType, UInt64) -> Self
+pub fn FpVal::from_f16(@fp.F16) -> Self
+pub fn FpVal::from_f32(Float) -> Self
+pub fn FpVal::from_f64(Double) -> Self
+pub fn FpVal::from_fp128(UInt64, UInt64) -> Self
+pub fn FpVal::to_ll_hex(Self) -> String
+
+pub(all) struct Func {
+  name : String
+  ret_ty : LlvmType
+  params : Array[Param]
+  vararg : Bool
+  linkage : Linkage
+  visibility : Visibility
+  dll_storage : DllStorage
+  call_conv : CallConv
+  ret_attrs : AttrSet
+  fn_attrs : AttrSet
+  section : String
+  comdat : String
+  blocks : Array[Block]
+  mut next_id : Int32
+}
+pub fn Func::add_block(Self, String) -> Block
+#alias("_[_]")
+pub fn Func::at(Self, String) -> Block?
+pub fn Func::fresh_id(Self) -> ValueId
+pub fn Func::get_block(Self, String) -> Block?
+pub fn Func::is_declaration(Self) -> Bool
+pub fn Func::iter(Self) -> Iter[Block]
+pub fn Func::new(String, LlvmType, Array[Param], vararg? : Bool, linkage? : Linkage, call_conv? : CallConv) -> Self
+pub fn Func::sig(Self) -> LlvmType
+
+pub(all) struct Global {
+  name : String
+  value_ty : LlvmType
+  addrspace : Int32
+  linkage : Linkage
+  visibility : Visibility
+  dll_storage : DllStorage
+  thread_local : ThreadLocal
+  is_constant : Bool
+  unnamed_addr : Bool
+  align : Int32
+  section : String
+  comdat : String
+  init : Const?
+  attrs : AttrSet
+}
+pub fn Global::new(String, LlvmType, init? : Const?, is_constant? : Bool, linkage? : Linkage, addrspace? : Int32, align? : Int32) -> Self
+
+pub(all) enum ICmpPred {
+  Eq
+  Ne
+  UGt
+  UGe
+  ULt
+  ULe
+  SGt
+  SGe
+  SLt
+  SLe
+}
+pub fn ICmpPred::to_ll(Self) -> String
+
+pub(all) struct IFunc {
+  name : String
+  value_ty : LlvmType
+  linkage : Linkage
+  resolver : String
+}
+
+pub(all) struct InlineAsm {
+  asm_text : String
+  constraints : String
+  side_effects : Bool
+  align_stack : Bool
+}
+
+pub(all) struct Inst {
+  result : ValueId?
+  name : String
+  ty : LlvmType
+  kind : InstKind
+  dbg_loc : Int32?
+}
+pub fn Inst::new(InstKind, ty? : LlvmType, result? : ValueId?, name? : String, dbg_loc? : Int32?) -> Self
+
+pub(all) enum InstKind {
+  Ret(Operand?)
+  Br(String)
+  CondBr(Operand, String, String)
+  Switch(Operand, String, Array[SwitchCase])
+  Invoke(LlvmType, Operand, Array[Operand], String, String, CallConv)
+  Resume(Operand)
+  CallBr(LlvmType, Operand, Array[Operand], String, Array[String])
+  CatchSwitch(Operand?, Array[String], String?)
+  CatchRet(Operand, String)
+  CleanupRet(Operand, String?)
+  Unreachable
+  Bin(BinOp, IntFlags, FastMath, Operand, Operand)
+  FNeg(FastMath, Operand)
+  Alloca(LlvmType, Operand?, Int32, Bool)
+  Load(LlvmType, Operand, Int32, Bool, AtomicOrder, SyncScope)
+  Store(Operand, Operand, Int32, Bool, AtomicOrder, SyncScope)
+  Fence(AtomicOrder, SyncScope)
+  CmpXchg(Operand, Operand, Operand, Bool, AtomicOrder, AtomicOrder, SyncScope)
+  AtomicRmw(AtomicRmwOp, Operand, Operand, AtomicOrder, SyncScope, Bool)
+  Gep(LlvmType, Operand, Array[Operand], Bool)
+  Cast(CastOp, Operand, LlvmType)
+  ExtractValue(Operand, Array[Int32])
+  InsertValue(Operand, Operand, Array[Int32])
+  ExtractElement(Operand, Operand)
+  InsertElement(Operand, Operand, Operand)
+  ShuffleVector(Operand, Operand, Const)
+  ICmp(ICmpPred, Operand, Operand)
+  FCmp(FCmpPred, FastMath, Operand, Operand)
+  Phi(LlvmType, Array[PhiEdge])
+  Select(FastMath, Operand, Operand, Operand)
+  Freeze(Operand)
+  Call(LlvmType, Operand, Array[Operand], CallConv, Bool, Array[OperandBundle])
+  LandingPad(LlvmType, Bool, Array[Operand])
+  VAArg(Operand, LlvmType)
+  DbgValue(Operand, DbgInfo)
+  DbgDeclare(Operand, DbgInfo)
+}
+pub fn InstKind::is_dbg_record(Self) -> Bool
+pub fn InstKind::is_phi(Self) -> Bool
+pub fn InstKind::is_terminator(Self) -> Bool
+pub fn InstKind::successors(Self) -> Array[String]
+
+pub(all) struct IntFlags {
+  nsw : Bool
+  nuw : Bool
+  exact : Bool
+}
+pub fn IntFlags::none() -> Self
+pub fn IntFlags::to_ll(Self) -> String
+
+pub(all) enum Intrinsic {
+  CtPop
+  Ctlz
+  Cttz
+  Bswap
+  BitReverse
+  SAddWithOverflow
+  UAddWithOverflow
+  SMulWithOverflow
+  UMulWithOverflow
+  Fma
+  Sqrt
+  Pow
+  Sin
+  Cos
+  Floor
+  Ceil
+  Memcpy
+  Memmove
+  Memset
+  LifetimeStart
+  LifetimeEnd
+  Assume
+  Expect
+  VectorReduceAdd
+  VectorReduceFAdd
+  MaskedLoad
+  MaskedStore
+  Trap
+  DebugTrap
+  FrameAddress
+  ReturnAddress
+  Custom(String)
+}
+
+pub(all) enum Linkage {
+  External
+  Private
+  Internal
+  LinkOnce
+  LinkOnceOdr
+  Weak
+  WeakOdr
+  Common
+  Appending
+  ExternWeak
+  AvailableExternally
+}
+pub fn Linkage::to_ll(Self) -> String
+pub impl Eq for Linkage
+
+pub(all) enum LlvmType {
+  Void
+  Int(Int32)
+  Half
+  BFloat
+  Float
+  Double
+  Fp128
+  X86Fp80
+  Ptr(Int32)
+  Vector(Int32, LlvmType)
+  ScalableVector(Int32, LlvmType)
+  Array(Int64, LlvmType)
+  Struct(Array[LlvmType], Bool)
+  NamedStruct(String)
+  Func(LlvmType, Array[LlvmType], Bool)
+  Label
+  Token
+  Metadata
+  TargetExt(String)
+}
+pub fn LlvmType::bit_width(Self) -> Int32
+pub fn LlvmType::equal(Self, Self) -> Bool
+pub fn LlvmType::is_aggregate(Self) -> Bool
+pub fn LlvmType::is_first_class(Self) -> Bool
+pub fn LlvmType::is_float(Self) -> Bool
+pub fn LlvmType::is_int(Self) -> Bool
+pub fn LlvmType::is_ptr(Self) -> Bool
+pub fn LlvmType::is_sized(Self) -> Bool
+pub fn LlvmType::is_vector(Self) -> Bool
+pub fn LlvmType::to_ll(Self) -> String
+pub impl Eq for LlvmType
+pub impl Show for LlvmType
+
+pub(all) struct MetaNode {
+  id : Int32
+  distinct : Bool
+  tag : String
+  items : Array[MetaVal]
+}
+
+pub(all) enum MetaVal {
+  Str(String)
+  NodeRef(Int32)
+  TypeVal(LlvmType, Const)
+  Empty
+}
+
+pub(all) struct Module {
+  name : String
+  mut source_filename : String
+  mut datalayout : String
+  mut target_triple : String
+  types : TypeTable
+  comdats : Array[Comdat]
+  globals : Array[Global]
+  aliases : Array[Alias]
+  ifuncs : Array[IFunc]
+  funcs : Array[Func]
+  attr_groups : Array[AttrGroup]
+  meta_nodes : Array[MetaNode]
+  named_meta : Array[NamedMeta]
+  mut module_asm : String
+}
+pub fn Module::add_attr_group(Self, AttrSet) -> Int32
+pub fn Module::add_func(Self, Func) -> Unit
+pub fn Module::add_global(Self, Global) -> Unit
+pub fn Module::add_meta(Self, Array[MetaVal], distinct? : Bool, tag? : String) -> Int32
+pub fn Module::add_named_meta(Self, String, Int32) -> Unit
+#alias("_[_]")
+pub fn Module::at(Self, String) -> Func?
+pub fn Module::get_func(Self, String) -> Func?
+pub fn Module::get_global(Self, String) -> Global?
+pub fn Module::iter(Self) -> Iter[Func]
+pub fn Module::new(String, datalayout? : String, target_triple? : String) -> Self
+
+pub(all) struct NamedMeta {
+  name : String
+  nodes : Array[Int32]
+}
+
+pub(all) enum Operand {
+  Local(ValueId, LlvmType)
+  Param(Int32, String, LlvmType)
+  Global(String, LlvmType)
+  Const(Const)
+  Asm(InlineAsm, LlvmType)
+}
+pub fn Operand::ty(Self) -> LlvmType
+
+pub(all) struct OperandBundle {
+  tag : String
+  args : Array[Operand]
+}
+
+pub(all) struct Param {
+  name : String
+  ty : LlvmType
+  attrs : AttrSet
+}
+pub fn Param::new(LlvmType, name? : String, attrs? : AttrSet) -> Self
+
+pub(all) struct PhiEdge {
+  val : Operand
+  block : String
+}
+
+pub(all) struct StructDef {
+  name : String
+  fields : Array[LlvmType]
+  packed : Bool
+  opaque_ : Bool
+}
+
+pub(all) struct SwitchCase {
+  val : Const
+  target : String
+}
+
+pub(all) enum SyncScope {
+  System
+  SingleThread
+  Named(String)
+}
+pub fn SyncScope::to_ll(Self) -> String
+
+pub(all) enum ThreadLocal {
+  NotThreadLocal
+  GeneralDynamic
+  LocalDynamic
+  InitialExec
+  LocalExec
+}
+pub fn ThreadLocal::to_ll(Self) -> String
+
+pub struct TypeTable {
+  named : Map[String, StructDef]
+  interned : Array[LlvmType]
+}
+pub fn TypeTable::declare_opaque(Self, String) -> LlvmType
+pub fn TypeTable::define_struct(Self, String, Array[LlvmType], packed? : Bool) -> LlvmType
+pub fn TypeTable::intern(Self, LlvmType) -> Int32
+pub fn TypeTable::new() -> Self
+pub fn TypeTable::resolve(Self, String) -> StructDef?
+
+pub(all) struct ValueId {
+  id : Int32
+}
+pub fn ValueId::new(Int32) -> Self
+pub impl Eq for ValueId
+pub impl Show for ValueId
+
+pub(all) enum Visibility {
+  Default
+  Hidden
+  Protected
+}
+pub fn Visibility::to_ll(Self) -> String
+
+// Type aliases
+
+// Traits

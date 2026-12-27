@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.mbt text=auto eol=lf
+*.mbti text=auto eol=lf
+*.py text=auto eol=lf
+*.c text=auto eol=lf

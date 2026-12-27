@@ -1,0 +1,13 @@
+.*
+!.git*
+!.moonignore
+*.lock
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+_*
+/target/
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+DESIGN.md

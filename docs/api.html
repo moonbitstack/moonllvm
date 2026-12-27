@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>moonllvm API Reference</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html"><span>moonllvm v0.0.1</span></a>
+    <nav>
+      <a href="index.html" data-en="Overview" data-zh="概览">Overview</a>
+      <a class="active" href="api.html" data-en="API" data-zh="接口">API</a>
+      <a href="showcase.html" data-en="Showcase" data-zh="示例">Showcase</a>
+      <button id="theme-btn" type="button">Theme: system</button>
+      <button id="lang-btn" type="button">ZH</button>
+    </nav>
+  </header>
+  <main>
+    <section class="card">
+      <h1 data-en="Generated API Reference" data-zh="自动生成接口参考">Generated API Reference</h1>
+      <p class="muted">528 public declarations extracted from <code>pkg.generated.mbti</code>.</p>
+    </section>
+    <section class="card"><h2><code>asm</code> (6)</h2><pre><code>pub fn parse_ll(String) -&gt; @ir.Module raise AsmError
+pub fn print_ll(@ir.Module) -&gt; String
+pub fn tokenize(String) -&gt; Array[Tok]
+pub(all) suberror AsmError {
+pub(all) struct Tok {
+pub(all) enum TokKind {</code></pre></section><section class="card"><h2><code>bitcode</code> (43)</h2><pre><code>pub let abbrev_define_abbrev : Int32
+pub let abbrev_end_block : Int32
+pub let abbrev_enter_subblock : Int32
+pub let abbrev_first_app : Int32
+pub let abbrev_unabbrev_record : Int32
+pub fn align_to_32bits(Int32) -&gt; Int32
+pub let bc_magic : Array[Byte]
+pub let bc_wrapper_magic : UInt32
+pub let block_constants : Int32
+pub let block_function : Int32
+pub let block_info : Int32
+pub let block_metadata : Int32
+pub let block_module : Int32
+pub let block_paramattr : Int32
+pub let block_paramattr_group : Int32
+pub let block_strtab : Int32
+pub let block_type_new : Int32
+pub let block_value_symtab : Int32
+pub fn char6_decode(Int32) -&gt; Char
+pub fn char6_encode(Char) -&gt; Int32
+pub fn parse_bc(Bytes, max_depth? : Int32, max_records? : Int32) -&gt; @ir.Module raise BitError
+pub fn write_bc(@ir.Module) -&gt; Bytes
+pub(all) suberror BitError {
+pub(all) enum AbbrevOp {
+pub(all) struct BitCodeAbbrev {
+pub struct BitCursor {
+pub fn BitCursor::align_32(Self) -&gt; Unit raise BitError
+pub fn BitCursor::bit_pos(Self) -&gt; Int32
+pub fn BitCursor::from_bytes(Bytes) -&gt; Self
+pub fn BitCursor::read_bits(Self, Int32) -&gt; UInt64 raise BitError
+pub fn BitCursor::read_vbr(Self, Int32) -&gt; UInt64 raise BitError
+pub struct BitWriter {
+pub fn BitWriter::align_32(Self) -&gt; Unit
+pub fn BitWriter::emit_magic(Self) -&gt; Unit
+pub fn BitWriter::emit_str_record(Self, Int32, String, abbrev_len? : Int32) -&gt; Unit
+pub fn BitWriter::emit_unabbrev(Self, Int32, Array[UInt64], abbrev_len? : Int32) -&gt; Unit
+pub fn BitWriter::end_block(Self, Int32, Int32) -&gt; Unit
+pub fn BitWriter::enter_subblock(Self, Int32, Int32, parent_abbrev_len? : Int32) -&gt; Int32
+pub fn BitWriter::new() -&gt; Self
+pub fn BitWriter::to_bytes(Self) -&gt; Bytes
+pub fn BitWriter::write_bits(Self, UInt64, Int32) -&gt; Unit
+pub fn BitWriter::write_vbr(Self, UInt64, Int32) -&gt; Unit
+pub(open) trait BitStream {</code></pre></section><section class="card"><h2><code>build</code> (63)</h2><pre><code>pub fn agg_val(@ir.Operand) -&gt; Value[AggVal]
+pub fn align_up(Int64, Int64) -&gt; Int64
+pub fn float_val(@ir.Operand) -&gt; Value[FloatVal]
+pub fn fn_val(@ir.Operand) -&gt; Value[FnVal]
+pub fn int_val(@ir.Operand) -&gt; Value[IntVal]
+pub fn ptr_val(@ir.Operand) -&gt; Value[PtrVal]
+pub fn vec_val(@ir.Operand) -&gt; Value[VecVal]
+pub(all) struct AggVal {
+pub(all) struct AlignSpec {
+pub(all) struct ConstFolder {
+pub fn ConstFolder::new() -&gt; Self
+pub struct Context {
+pub fn Context::create_module(Self, String, datalayout? : String, target_triple? : String) -&gt; @ir.Module
+pub fn Context::f32_const(Self, Float) -&gt; Value[FloatVal]
+pub fn Context::f64_const(Self, Double) -&gt; Value[FloatVal]
+pub fn Context::i1_const(Self, Bool) -&gt; Value[IntVal]
+pub fn Context::i32_const(Self, Int32) -&gt; Value[IntVal]
+pub fn Context::i64_const(Self, Int64) -&gt; Value[IntVal]
+pub fn Context::i8_const(Self, Int32) -&gt; Value[IntVal]
+pub fn Context::new() -&gt; Self
+pub fn Context::null_ptr(Self, addrspace? : Int32) -&gt; Value[PtrVal]
+pub(all) struct DataLayout {
+pub fn DataLayout::aarch64_darwin() -&gt; Self
+pub fn DataLayout::abi_align(Self, @ir.LlvmType, types? : @ir.TypeTable) -&gt; Int64
+pub fn DataLayout::alloc_size(Self, @ir.LlvmType, types? : @ir.TypeTable) -&gt; Int64
+pub fn DataLayout::bit_size(Self, @ir.LlvmType, types? : @ir.TypeTable) -&gt; Int64
+pub fn DataLayout::parse(String) -&gt; Self
+pub fn DataLayout::riscv64_linux() -&gt; Self
+pub fn DataLayout::store_size(Self, @ir.LlvmType, types? : @ir.TypeTable) -&gt; Int64
+pub fn DataLayout::struct_offsets(Self, Array[@ir.LlvmType], Bool, types? : @ir.TypeTable) -&gt; Array[Int64]
+pub fn DataLayout::wasm32_unknown() -&gt; Self
+pub fn DataLayout::x86_64_linux() -&gt; Self
+pub(all) struct FloatVal {
+pub(all) struct FnVal {
+pub(all) struct IntVal {
+pub struct IrBuilder {
+pub fn IrBuilder::build_add(Self, Value[IntVal], Value[IntVal], nsw? : Bool, nuw? : Bool, name? : String) -&gt; Value[IntVal]
+pub fn IrBuilder::build_alloca(Self, @ir.LlvmType, align? : Int32, name? : String) -&gt; Value[PtrVal]
+pub fn IrBuilder::build_br(Self, String) -&gt; Unit
+pub fn IrBuilder::build_call(Self, @ir.LlvmType, @ir.Operand, Array[@ir.Operand], cc? : @ir.CallConv, tail? : Bool, name? : String) -&gt; @ir.Operand
+pub fn IrBuilder::build_cast(Self, @ir.CastOp, @ir.Operand, @ir.LlvmType, name? : String) -&gt; @ir.Operand
+pub fn IrBuilder::build_cond_br(Self, Value[IntVal], String, String) -&gt; Unit
+pub fn IrBuilder::build_fbin(Self, @ir.BinOp, Value[FloatVal], Value[FloatVal], fmf? : @ir.FastMath, name? : String) -&gt; Value[FloatVal]
+pub fn IrBuilder::build_freeze(Self, @ir.Operand, name? : String) -&gt; @ir.Operand
+pub fn IrBuilder::build_gep(Self, @ir.LlvmType, Value[PtrVal], Array[@ir.Operand], inbounds? : Bool, name? : String) -&gt; Value[PtrVal]
+pub fn IrBuilder::build_icmp(Self, @ir.ICmpPred, Value[IntVal], Value[IntVal], name? : String) -&gt; Value[IntVal]
+pub fn IrBuilder::build_int_bin(Self, @ir.BinOp, Value[IntVal], Value[IntVal], flags? : @ir.IntFlags, name? : String) -&gt; Value[IntVal]
+pub fn IrBuilder::build_load(Self, @ir.LlvmType, Value[PtrVal], align? : Int32, volatile_? : Bool, name? : String) -&gt; @ir.Operand
+pub fn IrBuilder::build_mul(Self, Value[IntVal], Value[IntVal], nsw? : Bool, nuw? : Bool, name? : String) -&gt; Value[IntVal]
+pub fn IrBuilder::build_phi(Self, @ir.LlvmType, Array[@ir.PhiEdge], name? : String) -&gt; @ir.Operand
+pub fn IrBuilder::build_ret(Self, @ir.Operand?) -&gt; Unit
+pub fn IrBuilder::build_select(Self, Value[IntVal], @ir.Operand, @ir.Operand, name? : String) -&gt; @ir.Operand
+pub fn IrBuilder::build_store(Self, @ir.Operand, Value[PtrVal], align? : Int32, volatile_? : Bool) -&gt; Unit
+pub fn IrBuilder::build_sub(Self, Value[IntVal], Value[IntVal], nsw? : Bool, nuw? : Bool, name? : String) -&gt; Value[IntVal]
+pub fn IrBuilder::build_unreachable(Self) -&gt; Unit
+pub fn IrBuilder::new(fold_enabled? : Bool) -&gt; Self
+pub fn IrBuilder::position_at_end(Self, @ir.Func, @ir.Block) -&gt; Unit
+pub(all) struct PtrVal {
+pub(all) struct Value[K] {
+pub fn[K] Value::operand(Self[K]) -&gt; @ir.Operand
+pub fn[K] Value::ty(Self[K]) -&gt; @ir.LlvmType
+pub(all) struct VecVal {
+pub(open) trait ValueFold {</code></pre></section><section class="card"><h2><code>capi</code> (35)</h2><pre><code>pub fn capi_disasm_raw(Bytes, String, String, String, UInt64, String) -&gt; String
+pub fn capi_emit_target_raw(String, String, String, String, Int32, Int32, Int32, Int32, String) -&gt; Bytes
+pub fn capi_host_add_addr() -&gt; UInt64
+pub fn capi_host_str(Int32, String) -&gt; String
+pub fn capi_jit_add_ir(UInt64, String) -&gt; Int32
+pub fn capi_jit_call_i32_2(UInt64, Int32, Int32) -&gt; Int32
+pub fn capi_jit_call_i64_0(UInt64) -&gt; Int64
+pub fn capi_jit_call_i64_1(UInt64, Int64) -&gt; Int64
+pub fn capi_jit_call_i64_2(UInt64, Int64, Int64) -&gt; Int64
+pub fn capi_jit_create(String) -&gt; UInt64
+pub fn capi_jit_define_abs(UInt64, String, UInt64) -&gt; Int32
+pub fn capi_jit_dispose(UInt64) -&gt; Unit
+pub fn capi_jit_lookup(UInt64, String) -&gt; UInt64
+pub fn capi_print_from_bc_raw(Bytes, String) -&gt; String
+pub fn capi_run_passes_raw(String, String, String, Bool, Bool, Bool, Bool, String) -&gt; String
+pub fn capi_verify_ll_raw(String, String) -&gt; String
+pub fn capi_write_bc_raw(String, String) -&gt; Bytes
+pub fn import_from_capi(ModuleRef) -&gt; @ir.Module raise CapiError
+pub fn loader_target_kind() -&gt; String
+pub fn materialize_to_capi(@ir.Module) -&gt; ModuleRef
+pub fn native_candidate_libs() -&gt; Array[String]
+pub fn print_ir_from_bitcode_capi(Bytes, lib_path? : String) -&gt; String raise CapiError
+pub fn probe_llvm(lib_path? : String) -&gt; LlvmRuntimeInfo
+pub fn probe_runtime_lib(String) -&gt; (Bool, String, Int32, Int32)
+pub fn str_to_utf8(String) -&gt; Bytes
+pub fn utf8_to_str(Bytes) -&gt; String
+pub fn verify_module_capi(ModuleRef, lib_path? : String) -&gt; Unit raise CapiError
+pub fn write_bitcode_capi(ModuleRef, lib_path? : String) -&gt; Bytes
+pub(all) suberror CapiError {
+pub struct ContextRef {
+pub fn ContextRef::close(Self) -&gt; Unit
+pub fn ContextRef::create(lib_path? : String) -&gt; Self raise CapiError
+pub(all) struct LlvmRuntimeInfo {
+pub struct ModuleRef {
+pub fn ModuleRef::close(Self) -&gt; Unit</code></pre></section><section class="card"><h2><code>debug</code> (21)</h2><pre><code>pub(all) struct DiBasicType {
+pub struct DiBuilder {
+pub fn DiBuilder::create_basic_type(Self, String, Int64, encoding? : Int32) -&gt; DiBasicType
+pub fn DiBuilder::create_compile_unit(Self, DiFile, producer? : String, language? : Int32, optimized? : Bool) -&gt; DiCompileUnit
+pub fn DiBuilder::create_expression(Self, ops? : Array[Int64]) -&gt; DiExpression
+pub fn DiBuilder::create_file(Self, String, String) -&gt; DiFile
+pub fn DiBuilder::create_lexical_block(Self, Int32, DiFile, Int32, Int32) -&gt; DiLexicalBlock
+pub fn DiBuilder::create_local_var(Self, String, Int32, DiFile, Int32, DiBasicType, arg_index? : Int32) -&gt; DiLocalVar
+pub fn DiBuilder::create_location(Self, Int32, Int32, Int32) -&gt; DiLocation
+pub fn DiBuilder::create_subprogram(Self, String, DiFile, Int32, DiCompileUnit, linkage_name? : String) -&gt; DiSubprogram
+pub fn DiBuilder::emit_dbg_declare(Self, @ir.Block, @ir.Operand, DiLocalVar, DiExpression, DiLocation) -&gt; Unit
+pub fn DiBuilder::emit_dbg_value(Self, @ir.Block, @ir.Operand, DiLocalVar, DiExpression, DiLocation) -&gt; Unit
+pub fn DiBuilder::finalize(Self) -&gt; Unit
+pub fn DiBuilder::new(@ir.Module) -&gt; Self
+pub(all) struct DiCompileUnit {
+pub(all) struct DiExpression {
+pub(all) struct DiFile {
+pub(all) struct DiLexicalBlock {
+pub(all) struct DiLocalVar {
+pub(all) struct DiLocation {
+pub(all) struct DiSubprogram {</code></pre></section><section class="card"><h2><code>examples/quickstart</code> (0)</h2><pre><code></code></pre></section><section class="card"><h2><code>ir</code> (141)</h2><pre><code>pub fn i128_ty() -&gt; LlvmType
+pub fn i16_ty() -&gt; LlvmType
+pub fn i1_ty() -&gt; LlvmType
+pub fn i32_ty() -&gt; LlvmType
+pub fn i64_ty() -&gt; LlvmType
+pub fn i8_ty() -&gt; LlvmType
+pub fn int_ty(Int32) -&gt; LlvmType
+pub fn intrinsic_name(Intrinsic, Array[LlvmType]) -&gt; String
+pub fn intrinsic_sig(Intrinsic, LlvmType) -&gt; LlvmType
+pub fn ptr_ty(addrspace? : Int32) -&gt; LlvmType
+pub(all) struct Alias {
+pub(all) enum AtomicOrder {
+pub fn AtomicOrder::rank(Self) -&gt; Int32
+pub fn AtomicOrder::to_ll(Self) -&gt; String
+pub(all) enum AtomicRmwOp {
+pub fn AtomicRmwOp::to_ll(Self) -&gt; String
+pub(all) enum Attr {
+pub fn Attr::to_ll(Self) -&gt; String
+pub(all) struct AttrGroup {
+pub(all) struct AttrSet {
+pub fn AttrSet::empty() -&gt; Self
+pub fn AttrSet::is_empty(Self) -&gt; Bool
+pub fn AttrSet::of(Array[Attr]) -&gt; Self
+pub fn AttrSet::push(Self, Attr) -&gt; Unit
+pub fn AttrSet::to_ll(Self) -&gt; String
+pub(all) enum BinOp {
+pub fn BinOp::to_ll(Self) -&gt; String
+pub(all) struct Block {
+pub fn Block::iter(Self) -&gt; Iter[Inst]
+pub fn Block::new(String) -&gt; Self
+pub fn Block::push(Self, Inst) -&gt; Unit
+pub fn Block::terminator(Self) -&gt; Inst?
+pub(all) enum CallConv {
+pub fn CallConv::to_ll(Self) -&gt; String
+pub(all) enum CastOp {
+pub fn CastOp::to_ll(Self) -&gt; String
+pub(all) struct Comdat {
+pub(all) enum ComdatKind {
+pub fn ComdatKind::to_ll(Self) -&gt; String
+pub(all) enum Const {
+pub fn Const::f32(Float) -&gt; Self
+pub fn Const::f64(Double) -&gt; Self
+pub fn Const::i1(Bool) -&gt; Self
+pub fn Const::i32(Int32) -&gt; Self
+pub fn Const::i64(Int64) -&gt; Self
+pub fn Const::i8(Int32) -&gt; Self
+pub fn Const::to_ll(Self) -&gt; String
+pub fn Const::ty(Self) -&gt; LlvmType
+pub(all) struct DbgInfo {
+pub(all) enum DllStorage {
+pub fn DllStorage::to_ll(Self) -&gt; String
+pub(all) enum FCmpPred {
+pub fn FCmpPred::to_ll(Self) -&gt; String
+pub(all) struct FastMath {
+pub fn FastMath::fast() -&gt; Self
+pub fn FastMath::is_fast(Self) -&gt; Bool
+pub fn FastMath::none() -&gt; Self
+pub fn FastMath::to_ll(Self) -&gt; String
+pub(all) struct FpVal {
+pub fn FpVal::from_bf16(@fp.Bf16) -&gt; Self
+pub fn FpVal::from_bits(LlvmType, UInt64) -&gt; Self
+pub fn FpVal::from_f16(@fp.F16) -&gt; Self
+pub fn FpVal::from_f32(Float) -&gt; Self
+pub fn FpVal::from_f64(Double) -&gt; Self
+pub fn FpVal::from_fp128(UInt64, UInt64) -&gt; Self
+pub fn FpVal::to_ll_hex(Self) -&gt; String
+pub(all) struct Func {
+pub fn Func::add_block(Self, String) -&gt; Block
+pub fn Func::at(Self, String) -&gt; Block?
+pub fn Func::fresh_id(Self) -&gt; ValueId
+pub fn Func::get_block(Self, String) -&gt; Block?
+pub fn Func::is_declaration(Self) -&gt; Bool
+pub fn Func::iter(Self) -&gt; Iter[Block]
+pub fn Func::new(String, LlvmType, Array[Param], vararg? : Bool, linkage? : Linkage, call_conv? : CallConv) -&gt; Self
+pub fn Func::sig(Self) -&gt; LlvmType
+pub(all) struct Global {
+pub fn Global::new(String, LlvmType, init? : Const?, is_constant? : Bool, linkage? : Linkage, addrspace? : Int32, align? : Int32) -&gt; Self
+pub(all) enum ICmpPred {
+pub fn ICmpPred::to_ll(Self) -&gt; String
+pub(all) struct IFunc {
+pub(all) struct InlineAsm {
+pub(all) struct Inst {
+pub fn Inst::new(InstKind, ty? : LlvmType, result? : ValueId?, name? : String, dbg_loc? : Int32?) -&gt; Self
+pub(all) enum InstKind {
+pub fn InstKind::is_dbg_record(Self) -&gt; Bool
+pub fn InstKind::is_phi(Self) -&gt; Bool
+pub fn InstKind::is_terminator(Self) -&gt; Bool
+pub fn InstKind::successors(Self) -&gt; Array[String]
+pub(all) struct IntFlags {
+pub fn IntFlags::none() -&gt; Self
+pub fn IntFlags::to_ll(Self) -&gt; String
+pub(all) enum Intrinsic {
+pub(all) enum Linkage {
+pub fn Linkage::to_ll(Self) -&gt; String
+pub(all) enum LlvmType {
+pub fn LlvmType::bit_width(Self) -&gt; Int32
+pub fn LlvmType::equal(Self, Self) -&gt; Bool
+pub fn LlvmType::is_aggregate(Self) -&gt; Bool
+pub fn LlvmType::is_first_class(Self) -&gt; Bool
+pub fn LlvmType::is_float(Self) -&gt; Bool
+pub fn LlvmType::is_int(Self) -&gt; Bool
+pub fn LlvmType::is_ptr(Self) -&gt; Bool
+pub fn LlvmType::is_sized(Self) -&gt; Bool
+pub fn LlvmType::is_vector(Self) -&gt; Bool
+pub fn LlvmType::to_ll(Self) -&gt; String
+pub(all) struct MetaNode {
+pub(all) enum MetaVal {
+pub(all) struct Module {
+pub fn Module::add_attr_group(Self, AttrSet) -&gt; Int32
+pub fn Module::add_func(Self, Func) -&gt; Unit
+pub fn Module::add_global(Self, Global) -&gt; Unit
+pub fn Module::add_meta(Self, Array[MetaVal], distinct? : Bool, tag? : String) -&gt; Int32
+pub fn Module::add_named_meta(Self, String, Int32) -&gt; Unit
+pub fn Module::at(Self, String) -&gt; Func?
+pub fn Module::get_func(Self, String) -&gt; Func?
+pub fn Module::get_global(Self, String) -&gt; Global?
+pub fn Module::iter(Self) -&gt; Iter[Func]
+pub fn Module::new(String, datalayout? : String, target_triple? : String) -&gt; Self
+pub(all) struct NamedMeta {
+pub(all) enum Operand {
+pub fn Operand::ty(Self) -&gt; LlvmType
+pub(all) struct OperandBundle {
+pub(all) struct Param {
+pub fn Param::new(LlvmType, name? : String, attrs? : AttrSet) -&gt; Self
+pub(all) struct PhiEdge {
+pub(all) struct StructDef {
+pub(all) struct SwitchCase {
+pub(all) enum SyncScope {
+pub fn SyncScope::to_ll(Self) -&gt; String
+pub(all) enum ThreadLocal {
+pub fn ThreadLocal::to_ll(Self) -&gt; String
+pub struct TypeTable {
+pub fn TypeTable::declare_opaque(Self, String) -&gt; LlvmType
+pub fn TypeTable::define_struct(Self, String, Array[LlvmType], packed? : Bool) -&gt; LlvmType
+pub fn TypeTable::intern(Self, LlvmType) -&gt; Int32
+pub fn TypeTable::new() -&gt; Self
+pub fn TypeTable::resolve(Self, String) -&gt; StructDef?
+pub(all) struct ValueId {
+pub fn ValueId::new(Int32) -&gt; Self
+pub(all) enum Visibility {
+pub fn Visibility::to_ll(Self) -&gt; String</code></pre></section><section class="card"><h2><code>laws</code> (13)</h2><pre><code>pub fn law_addrspace_preserved(Int32) -&gt; Bool
+pub fn law_align32_idempotent(Int32) -&gt; Bool
+pub fn law_atomic_order_transitive(Int32, Int32, Int32) -&gt; Bool
+pub fn law_bitcode_depth_bounded(Int32, Int32) -&gt; Bool
+pub fn law_char6_range(Int32) -&gt; Bool
+pub fn law_config_merge_idempotent(Int32, Int32) -&gt; Bool
+pub fn law_datalayout_align_up(Int32) -&gt; Bool
+pub fn law_int_width_clamped(Int32) -&gt; Bool
+pub fn law_phi_pred_parity(Int32, Int32) -&gt; Bool
+pub fn law_store_size_bound(Int32) -&gt; Bool
+pub fn law_struct_fields_nonoverlap(Int32, Int32, Int32) -&gt; Bool
+pub fn law_vbr6_single_chunk(Int32) -&gt; Bool
+pub fn law_vbr6_two_chunk_split(Int32) -&gt; Bool</code></pre></section><section class="card"><h2><code>orc</code> (20)</h2><pre><code>pub fn create_lljit(lib_path? : String) -&gt; OrcJit raise @capi.CapiError
+pub fn host_add_addr() -&gt; UInt64
+pub(all) struct JitSymbol {
+pub struct MemCache {
+pub fn MemCache::new() -&gt; Self
+pub struct OrcJit {
+pub fn OrcJit::add_ir(Self, String, String) -&gt; Unit raise @capi.CapiError
+pub fn OrcJit::add_module(Self, @ir.Module) -&gt; Unit raise @capi.CapiError
+pub fn OrcJit::call_i32_2(Self, JitSymbol, Int32, Int32) -&gt; Int32
+pub fn OrcJit::call_i64_0(Self, JitSymbol) -&gt; Int64
+pub fn OrcJit::call_i64_1(Self, JitSymbol, Int64) -&gt; Int64
+pub fn OrcJit::call_i64_2(Self, JitSymbol, Int64, Int64) -&gt; Int64
+pub fn OrcJit::close(Self) -&gt; Unit
+pub fn OrcJit::define_absolute(Self, String, UInt64) -&gt; Unit raise @capi.CapiError
+pub fn OrcJit::lookup_symbol(Self, String) -&gt; JitSymbol?
+pub struct SymbolTable {
+pub fn SymbolTable::new() -&gt; Self
+pub fn SymbolTable::set(Self, String, UInt64) -&gt; Unit
+pub(open) trait ObjectMemory {
+pub(open) trait SymbolResolver {</code></pre></section><section class="card"><h2><code>pass</code> (12)</h2><pre><code>pub fn apply_rewrite(@ir.Module, &amp;IrRewrite) -&gt; Int32
+pub fn canonicalize_module(@ir.Module) -&gt; Int32
+pub fn run_passes(@ir.Module, PassPipeline, lib_path? : String) -&gt; String raise @capi.CapiError
+pub fn run_passes_ir(String, PassPipeline, triple? : String, lib_path? : String) -&gt; String raise @capi.CapiError
+pub(all) struct CanonPass {
+pub fn CanonPass::new() -&gt; Self
+pub(all) enum OptLevel {
+pub fn OptLevel::to_pipeline(Self) -&gt; String
+pub(all) struct PassPipeline {
+pub fn PassPipeline::custom(String) -&gt; Self
+pub fn PassPipeline::preset(OptLevel) -&gt; Self
+pub(open) trait IrRewrite {</code></pre></section><section class="card"><h2><code>root</code> (149)</h2><pre><code>pub fn agg_val(@ir.Operand) -&gt; @build.Value[@build.AggVal]
+pub fn align_to_32bits(Int32) -&gt; Int32
+pub fn align_up(Int64, Int64) -&gt; Int64
+pub fn apply_rewrite(@ir.Module, &amp;@pass.IrRewrite) -&gt; Int32
+pub fn canonicalize_module(@ir.Module) -&gt; Int32
+pub fn char6_decode(Int32) -&gt; Char
+pub fn char6_encode(Char) -&gt; Int32
+pub fn create_lljit(lib_path? : String) -&gt; @orc.OrcJit raise @capi.CapiError
+pub fn detect_object_format(Bytes) -&gt; String
+pub fn float_val(@ir.Operand) -&gt; @build.Value[@build.FloatVal]
+pub fn fn_val(@ir.Operand) -&gt; @build.Value[@build.FnVal]
+pub fn host_add_addr() -&gt; UInt64
+pub fn host_cpu_features(lib_path? : String) -&gt; String
+pub fn host_cpu_name(lib_path? : String) -&gt; String
+pub fn host_triple(lib_path? : String) -&gt; String
+pub fn i128_ty() -&gt; @ir.LlvmType
+pub fn i16_ty() -&gt; @ir.LlvmType
+pub fn i1_ty() -&gt; @ir.LlvmType
+pub fn i32_ty() -&gt; @ir.LlvmType
+pub fn i64_ty() -&gt; @ir.LlvmType
+pub fn i8_ty() -&gt; @ir.LlvmType
+pub fn import_from_capi(@capi.ModuleRef) -&gt; @ir.Module raise @capi.CapiError
+pub fn int_ty(Int32) -&gt; @ir.LlvmType
+pub fn int_val(@ir.Operand) -&gt; @build.Value[@build.IntVal]
+pub fn intrinsic_name(@ir.Intrinsic, Array[@ir.LlvmType]) -&gt; String
+pub fn intrinsic_sig(@ir.Intrinsic, @ir.LlvmType) -&gt; @ir.LlvmType
+pub fn link_modules(@ir.Module, @ir.Module) -&gt; Unit
+pub fn materialize_to_capi(@ir.Module) -&gt; @capi.ModuleRef
+pub fn parse_bc(Bytes, max_depth? : Int32, max_records? : Int32) -&gt; @ir.Module raise @bitcode.BitError
+pub fn parse_ll(String) -&gt; @ir.Module raise @asm.AsmError
+pub fn print_ir_from_bitcode_capi(Bytes, lib_path? : String) -&gt; String raise @capi.CapiError
+pub fn print_ll(@ir.Module) -&gt; String
+pub fn probe_llvm(lib_path? : String) -&gt; @capi.LlvmRuntimeInfo
+pub fn ptr_ty(addrspace? : Int32) -&gt; @ir.LlvmType
+pub fn ptr_val(@ir.Operand) -&gt; @build.Value[@build.PtrVal]
+pub fn run_passes(@ir.Module, @pass.PassPipeline, lib_path? : String) -&gt; String raise @capi.CapiError
+pub fn run_passes_ir(String, @pass.PassPipeline, triple? : String, lib_path? : String) -&gt; String raise @capi.CapiError
+pub fn supported_triples() -&gt; Array[String]
+pub fn tokenize(String) -&gt; Array[@asm.Tok]
+pub fn vec_val(@ir.Operand) -&gt; @build.Value[@build.VecVal]
+pub fn verify_func(@ir.Func) -&gt; Array[@verify.VerifyDiag]
+pub fn verify_module(@ir.Module) -&gt; Array[@verify.VerifyDiag]
+pub fn verify_module_capi(@capi.ModuleRef, lib_path? : String) -&gt; Unit raise @capi.CapiError
+pub fn write_bc(@ir.Module) -&gt; Bytes
+pub fn write_bitcode_capi(@capi.ModuleRef, lib_path? : String) -&gt; Bytes
+pub(all) suberror LlvmError {
+pub fn LlvmError::error_class(Self) -&gt; @moonward.ErrorClass
+pub(all) struct BitcodeLimits {
+pub fn BitcodeLimits::default() -&gt; Self
+pub fn BitcodeLimits::resolve(base? : Self, max_bytes? : Int32, max_depth? : Int32, max_records? : Int32, max_abbrev_ops? : Int32, wins? : @moonknob.Wins, loc~ : SourceLoc) -&gt; Self
+pub(all) struct LlvmConfig {
+pub fn LlvmConfig::default() -&gt; Self
+pub fn LlvmConfig::resolve(base? : Self, lib_path? : String, target_triple? : String, datalayout? : String, opt_level? : Int32, limits? : BitcodeLimits, wins? : @moonknob.Wins, loc~ : SourceLoc) -&gt; Self
+pub using @bitcode {type AbbrevOp}
+pub using @build {type AggVal}
+pub using @ir {type Alias}
+pub using @build {type AlignSpec}
+pub using @asm {type AsmError}
+pub using @ir {type AtomicOrder}
+pub using @ir {type AtomicRmwOp}
+pub using @ir {type Attr}
+pub using @ir {type AttrGroup}
+pub using @ir {type AttrSet}
+pub using @ir {type BinOp}
+pub using @target {type BinarySection}
+pub using @bitcode {type BitCodeAbbrev}
+pub using @bitcode {type BitCursor}
+pub using @bitcode {type BitError}
+pub using @bitcode {type BitWriter}
+pub using @ir {type Block}
+pub using @ir {type CallConv}
+pub using @pass {type CanonPass}
+pub using @capi {type CapiError}
+pub using @ir {type CastOp}
+pub using @target {type CodeModel}
+pub using @ir {type Comdat}
+pub using @ir {type ComdatKind}
+pub using @ir {type Const}
+pub using @build {type ConstFolder}
+pub using @build {type Context}
+pub using @capi {type ContextRef}
+pub using @build {type DataLayout}
+pub using @ir {type DbgInfo}
+pub using @debug {type DiBasicType}
+pub using @debug {type DiBuilder}
+pub using @debug {type DiCompileUnit}
+pub using @debug {type DiExpression}
+pub using @debug {type DiFile}
+pub using @debug {type DiLexicalBlock}
+pub using @debug {type DiLocalVar}
+pub using @debug {type DiLocation}
+pub using @debug {type DiSubprogram}
+pub using @target {type DisasmInst}
+pub using @target {type Disassembler}
+pub using @ir {type DllStorage}
+pub using @verify {type DomTree}
+pub using @target {type EmitKind}
+pub using @ir {type FCmpPred}
+pub using @ir {type FastMath}
+pub using @build {type FloatVal}
+pub using @build {type FnVal}
+pub using @ir {type FpVal}
+pub using @ir {type Func}
+pub using @ir {type Global}
+pub using @ir {type ICmpPred}
+pub using @ir {type IFunc}
+pub using @ir {type InlineAsm}
+pub using @ir {type Inst}
+pub using @ir {type InstKind}
+pub using @ir {type IntFlags}
+pub using @build {type IntVal}
+pub using @ir {type Intrinsic}
+pub using @build {type IrBuilder}
+pub using @orc {type JitSymbol}
+pub using @ir {type Linkage}
+pub using @capi {type LlvmRuntimeInfo}
+pub using @ir {type LlvmType}
+pub using @orc {type MemCache}
+pub using @ir {type MetaNode}
+pub using @ir {type MetaVal}
+pub using @ir {type Module}
+pub using @capi {type ModuleRef}
+pub using @ir {type NamedMeta}
+pub using @ir {type Operand}
+pub using @ir {type OperandBundle}
+pub using @pass {type OptLevel}
+pub using @orc {type OrcJit}
+pub using @ir {type Param}
+pub using @pass {type PassPipeline}
+pub using @ir {type PhiEdge}
+pub using @build {type PtrVal}
+pub using @target {type RelocMode}
+pub using @ir {type StructDef}
+pub using @ir {type SwitchCase}
+pub using @orc {type SymbolTable}
+pub using @ir {type SyncScope}
+pub using @target {type TargetMachine}
+pub using @ir {type ThreadLocal}
+pub using @ir {type TypeTable}
+pub using @build {type Value}
+pub using @ir {type ValueId}
+pub using @build {type VecVal}
+pub using @verify {type VerifyDiag}
+pub using @ir {type Visibility}
+pub using @bitcode {trait BitStream}
+pub using @pass {trait IrRewrite}
+pub using @orc {trait ObjectMemory}
+pub using @orc {trait SymbolResolver}
+pub using @build {trait ValueFold}</code></pre></section><section class="card"><h2><code>target</code> (18)</h2><pre><code>pub fn detect_object_format(Bytes) -&gt; String
+pub fn host_cpu_features(lib_path? : String) -&gt; String
+pub fn host_cpu_name(lib_path? : String) -&gt; String
+pub fn host_triple(lib_path? : String) -&gt; String
+pub fn link_modules(@ir.Module, @ir.Module) -&gt; Unit
+pub fn supported_triples() -&gt; Array[String]
+pub(all) struct BinarySection {
+pub(all) enum CodeModel {
+pub(all) struct DisasmInst {
+pub(all) struct Disassembler {
+pub fn Disassembler::disasm(Self, Bytes, pc? : UInt64, lib_path? : String) -&gt; Array[DisasmInst] raise @capi.CapiError
+pub fn Disassembler::new(String, cpu? : String, features? : String) -&gt; Self
+pub(all) enum EmitKind {
+pub(all) enum RelocMode {
+pub(all) struct TargetMachine {
+pub fn TargetMachine::emit_ir_to_bytes(Self, String, EmitKind, lib_path? : String) -&gt; Bytes raise @capi.CapiError
+pub fn TargetMachine::emit_to_bytes(Self, @ir.Module, EmitKind, lib_path? : String) -&gt; Bytes raise @capi.CapiError
+pub fn TargetMachine::new(String, cpu? : String, features? : String, reloc? : RelocMode, code_model? : CodeModel, opt_level? : Int32) -&gt; Self</code></pre></section><section class="card"><h2><code>verify</code> (7)</h2><pre><code>pub fn verify_func(@ir.Func) -&gt; Array[VerifyDiag]
+pub fn verify_module(@ir.Module) -&gt; Array[VerifyDiag]
+pub struct DomTree {
+pub fn DomTree::build(@ir.Func) -&gt; Self
+pub fn DomTree::dominates(Self, String, String) -&gt; Bool
+pub fn DomTree::predecessors(Self, String) -&gt; Array[String]
+pub(all) struct VerifyDiag {</code></pre></section>
+  </main>
+  <footer>moonbitstack/moonllvm · Apache-2.0</footer>
+  <script src="main.js"></script>
+</body>
+</html>

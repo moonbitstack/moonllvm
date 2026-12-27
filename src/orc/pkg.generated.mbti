@@ -1,0 +1,62 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonllvm/orc"
+
+import {
+  "moonbitstack/moonllvm/capi",
+  "moonbitstack/moonllvm/ir",
+}
+
+// Values
+pub fn create_lljit(lib_path? : String) -> OrcJit raise @capi.CapiError
+
+pub fn host_add_addr() -> UInt64
+
+// Errors
+
+// Types and methods
+pub(all) struct JitSymbol {
+  name : String
+  address : UInt64
+}
+
+pub struct MemCache {
+  objects : Map[String, Bytes]
+}
+pub fn MemCache::new() -> Self
+pub impl ObjectMemory for MemCache
+
+pub struct OrcJit {
+  handle : UInt64
+  symbols : SymbolTable
+  cache : MemCache
+  modules : Array[String]
+  mut closed : Bool
+}
+pub fn OrcJit::add_ir(Self, String, String) -> Unit raise @capi.CapiError
+pub fn OrcJit::add_module(Self, @ir.Module) -> Unit raise @capi.CapiError
+pub fn OrcJit::call_i32_2(Self, JitSymbol, Int32, Int32) -> Int32
+pub fn OrcJit::call_i64_0(Self, JitSymbol) -> Int64
+pub fn OrcJit::call_i64_1(Self, JitSymbol, Int64) -> Int64
+pub fn OrcJit::call_i64_2(Self, JitSymbol, Int64, Int64) -> Int64
+pub fn OrcJit::close(Self) -> Unit
+pub fn OrcJit::define_absolute(Self, String, UInt64) -> Unit raise @capi.CapiError
+pub fn OrcJit::lookup_symbol(Self, String) -> JitSymbol?
+
+pub struct SymbolTable {
+  entries : Map[String, UInt64]
+}
+pub fn SymbolTable::new() -> Self
+pub fn SymbolTable::set(Self, String, UInt64) -> Unit
+pub impl SymbolResolver for SymbolTable
+
+// Type aliases
+
+// Traits
+pub(open) trait ObjectMemory {
+  fn get_object(Self, String) -> Bytes?
+  fn put_object(Self, String, Bytes) -> Unit
+}
+
+pub(open) trait SymbolResolver {
+  fn resolve_symbol(Self, String) -> UInt64?
+}

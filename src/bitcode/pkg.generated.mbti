@@ -1,0 +1,111 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonllvm/bitcode"
+
+import {
+  "moonbitstack/moonllvm/ir",
+  "moonbitstack/moonvar/slice",
+}
+
+// Values
+pub let abbrev_define_abbrev : Int32
+
+pub let abbrev_end_block : Int32
+
+pub let abbrev_enter_subblock : Int32
+
+pub let abbrev_first_app : Int32
+
+pub let abbrev_unabbrev_record : Int32
+
+pub fn align_to_32bits(Int32) -> Int32
+
+pub let bc_magic : Array[Byte]
+
+pub let bc_wrapper_magic : UInt32
+
+pub let block_constants : Int32
+
+pub let block_function : Int32
+
+pub let block_info : Int32
+
+pub let block_metadata : Int32
+
+pub let block_module : Int32
+
+pub let block_paramattr : Int32
+
+pub let block_paramattr_group : Int32
+
+pub let block_strtab : Int32
+
+pub let block_type_new : Int32
+
+pub let block_value_symtab : Int32
+
+pub fn char6_decode(Int32) -> Char
+
+pub fn char6_encode(Char) -> Int32
+
+pub fn parse_bc(Bytes, max_depth? : Int32, max_records? : Int32) -> @ir.Module raise BitError
+
+pub fn write_bc(@ir.Module) -> Bytes
+
+// Errors
+pub(all) suberror BitError {
+  Refused(String)
+  Exceeded(String)
+}
+pub impl Show for BitError
+
+// Types and methods
+pub(all) enum AbbrevOp {
+  Literal(UInt64)
+  Fixed(Int32)
+  Vbr(Int32)
+  ArrayOp
+  Char6
+  Blob
+}
+
+pub(all) struct BitCodeAbbrev {
+  ops : Array[AbbrevOp]
+}
+
+pub struct BitCursor {
+  data : @slice.MutByteSlice
+  mut pos : Int32
+  max_bits : Int32
+}
+pub fn BitCursor::align_32(Self) -> Unit raise BitError
+pub fn BitCursor::bit_pos(Self) -> Int32
+pub fn BitCursor::from_bytes(Bytes) -> Self
+pub fn BitCursor::read_bits(Self, Int32) -> UInt64 raise BitError
+pub fn BitCursor::read_vbr(Self, Int32) -> UInt64 raise BitError
+pub impl BitStream for BitCursor
+
+pub struct BitWriter {
+  bytes : Array[Byte]
+  mut cur_word : UInt64
+  mut cur_bits : Int32
+  mut total_bits : Int32
+}
+pub fn BitWriter::align_32(Self) -> Unit
+pub fn BitWriter::emit_magic(Self) -> Unit
+pub fn BitWriter::emit_str_record(Self, Int32, String, abbrev_len? : Int32) -> Unit
+pub fn BitWriter::emit_unabbrev(Self, Int32, Array[UInt64], abbrev_len? : Int32) -> Unit
+pub fn BitWriter::end_block(Self, Int32, Int32) -> Unit
+pub fn BitWriter::enter_subblock(Self, Int32, Int32, parent_abbrev_len? : Int32) -> Int32
+pub fn BitWriter::new() -> Self
+pub fn BitWriter::to_bytes(Self) -> Bytes
+pub fn BitWriter::write_bits(Self, UInt64, Int32) -> Unit
+pub fn BitWriter::write_vbr(Self, UInt64, Int32) -> Unit
+
+// Type aliases
+
+// Traits
+pub(open) trait BitStream {
+  fn read_bits(Self, Int32) -> UInt64 raise BitError
+  fn write_bits(Self, UInt64, Int32) -> Unit
+  fn bit_pos(Self) -> Int32
+}

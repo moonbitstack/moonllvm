@@ -1,0 +1,338 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonllvm"
+
+import {
+  "moonbitstack/moonknob",
+  "moonbitstack/moonllvm/asm",
+  "moonbitstack/moonllvm/bitcode",
+  "moonbitstack/moonllvm/build",
+  "moonbitstack/moonllvm/capi",
+  "moonbitstack/moonllvm/debug",
+  "moonbitstack/moonllvm/ir",
+  "moonbitstack/moonllvm/orc",
+  "moonbitstack/moonllvm/pass",
+  "moonbitstack/moonllvm/target",
+  "moonbitstack/moonllvm/verify",
+  "moonbitstack/moonward",
+}
+
+// Values
+pub fn agg_val(@ir.Operand) -> @build.Value[@build.AggVal]
+
+pub fn align_to_32bits(Int32) -> Int32
+
+pub fn align_up(Int64, Int64) -> Int64
+
+pub fn apply_rewrite(@ir.Module, &@pass.IrRewrite) -> Int32
+
+pub fn canonicalize_module(@ir.Module) -> Int32
+
+pub fn char6_decode(Int32) -> Char
+
+pub fn char6_encode(Char) -> Int32
+
+pub fn create_lljit(lib_path? : String) -> @orc.OrcJit raise @capi.CapiError
+
+pub fn detect_object_format(Bytes) -> String
+
+pub fn float_val(@ir.Operand) -> @build.Value[@build.FloatVal]
+
+pub fn fn_val(@ir.Operand) -> @build.Value[@build.FnVal]
+
+pub fn host_add_addr() -> UInt64
+
+pub fn host_cpu_features(lib_path? : String) -> String
+
+pub fn host_cpu_name(lib_path? : String) -> String
+
+pub fn host_triple(lib_path? : String) -> String
+
+pub fn i128_ty() -> @ir.LlvmType
+
+pub fn i16_ty() -> @ir.LlvmType
+
+pub fn i1_ty() -> @ir.LlvmType
+
+pub fn i32_ty() -> @ir.LlvmType
+
+pub fn i64_ty() -> @ir.LlvmType
+
+pub fn i8_ty() -> @ir.LlvmType
+
+pub fn import_from_capi(@capi.ModuleRef) -> @ir.Module raise @capi.CapiError
+
+pub fn int_ty(Int32) -> @ir.LlvmType
+
+pub fn int_val(@ir.Operand) -> @build.Value[@build.IntVal]
+
+pub fn intrinsic_name(@ir.Intrinsic, Array[@ir.LlvmType]) -> String
+
+pub fn intrinsic_sig(@ir.Intrinsic, @ir.LlvmType) -> @ir.LlvmType
+
+pub fn link_modules(@ir.Module, @ir.Module) -> Unit
+
+pub fn materialize_to_capi(@ir.Module) -> @capi.ModuleRef
+
+pub fn parse_bc(Bytes, max_depth? : Int32, max_records? : Int32) -> @ir.Module raise @bitcode.BitError
+
+pub fn parse_ll(String) -> @ir.Module raise @asm.AsmError
+
+pub fn print_ir_from_bitcode_capi(Bytes, lib_path? : String) -> String raise @capi.CapiError
+
+pub fn print_ll(@ir.Module) -> String
+
+pub fn probe_llvm(lib_path? : String) -> @capi.LlvmRuntimeInfo
+
+pub fn ptr_ty(addrspace? : Int32) -> @ir.LlvmType
+
+pub fn ptr_val(@ir.Operand) -> @build.Value[@build.PtrVal]
+
+pub fn run_passes(@ir.Module, @pass.PassPipeline, lib_path? : String) -> String raise @capi.CapiError
+
+pub fn run_passes_ir(String, @pass.PassPipeline, triple? : String, lib_path? : String) -> String raise @capi.CapiError
+
+pub fn supported_triples() -> Array[String]
+
+pub fn tokenize(String) -> Array[@asm.Tok]
+
+pub fn vec_val(@ir.Operand) -> @build.Value[@build.VecVal]
+
+pub fn verify_func(@ir.Func) -> Array[@verify.VerifyDiag]
+
+pub fn verify_module(@ir.Module) -> Array[@verify.VerifyDiag]
+
+pub fn verify_module_capi(@capi.ModuleRef, lib_path? : String) -> Unit raise @capi.CapiError
+
+pub fn write_bc(@ir.Module) -> Bytes
+
+pub fn write_bitcode_capi(@capi.ModuleRef, lib_path? : String) -> Bytes
+
+// Errors
+pub(all) suberror LlvmError {
+  Refused(String)
+  Exceeded(String)
+  Broken(String)
+  LlvmUnavailable(String)
+}
+pub fn LlvmError::error_class(Self) -> @moonward.ErrorClass
+pub impl Show for LlvmError
+pub impl @moonward.ErrorClassified for LlvmError
+
+// Types and methods
+#derive(Eq)
+pub(all) struct BitcodeLimits {
+  max_bytes : Int32
+  max_depth : Int32
+  max_records : Int32
+  max_abbrev_ops : Int32
+}
+pub fn BitcodeLimits::default() -> Self
+#callsite(autofill(loc))
+pub fn BitcodeLimits::resolve(base? : Self, max_bytes? : Int32, max_depth? : Int32, max_records? : Int32, max_abbrev_ops? : Int32, wins? : @moonknob.Wins, loc~ : SourceLoc) -> Self
+
+#derive(Eq)
+pub(all) struct LlvmConfig {
+  lib_path : String
+  target_triple : String
+  datalayout : String
+  opt_level : Int32
+  limits : BitcodeLimits
+}
+pub fn LlvmConfig::default() -> Self
+#callsite(autofill(loc))
+pub fn LlvmConfig::resolve(base? : Self, lib_path? : String, target_triple? : String, datalayout? : String, opt_level? : Int32, limits? : BitcodeLimits, wins? : @moonknob.Wins, loc~ : SourceLoc) -> Self
+
+// Type aliases
+pub using @bitcode {type AbbrevOp}
+
+pub using @build {type AggVal}
+
+pub using @ir {type Alias}
+
+pub using @build {type AlignSpec}
+
+pub using @asm {type AsmError}
+
+pub using @ir {type AtomicOrder}
+
+pub using @ir {type AtomicRmwOp}
+
+pub using @ir {type Attr}
+
+pub using @ir {type AttrGroup}
+
+pub using @ir {type AttrSet}
+
+pub using @ir {type BinOp}
+
+pub using @target {type BinarySection}
+
+pub using @bitcode {type BitCodeAbbrev}
+
+pub using @bitcode {type BitCursor}
+
+pub using @bitcode {type BitError}
+
+pub using @bitcode {type BitWriter}
+
+pub using @ir {type Block}
+
+pub using @ir {type CallConv}
+
+pub using @pass {type CanonPass}
+
+pub using @capi {type CapiError}
+
+pub using @ir {type CastOp}
+
+pub using @target {type CodeModel}
+
+pub using @ir {type Comdat}
+
+pub using @ir {type ComdatKind}
+
+pub using @ir {type Const}
+
+pub using @build {type ConstFolder}
+
+pub using @build {type Context}
+
+pub using @capi {type ContextRef}
+
+pub using @build {type DataLayout}
+
+pub using @ir {type DbgInfo}
+
+pub using @debug {type DiBasicType}
+
+pub using @debug {type DiBuilder}
+
+pub using @debug {type DiCompileUnit}
+
+pub using @debug {type DiExpression}
+
+pub using @debug {type DiFile}
+
+pub using @debug {type DiLexicalBlock}
+
+pub using @debug {type DiLocalVar}
+
+pub using @debug {type DiLocation}
+
+pub using @debug {type DiSubprogram}
+
+pub using @target {type DisasmInst}
+
+pub using @target {type Disassembler}
+
+pub using @ir {type DllStorage}
+
+pub using @verify {type DomTree}
+
+pub using @target {type EmitKind}
+
+pub using @ir {type FCmpPred}
+
+pub using @ir {type FastMath}
+
+pub using @build {type FloatVal}
+
+pub using @build {type FnVal}
+
+pub using @ir {type FpVal}
+
+pub using @ir {type Func}
+
+pub using @ir {type Global}
+
+pub using @ir {type ICmpPred}
+
+pub using @ir {type IFunc}
+
+pub using @ir {type InlineAsm}
+
+pub using @ir {type Inst}
+
+pub using @ir {type InstKind}
+
+pub using @ir {type IntFlags}
+
+pub using @build {type IntVal}
+
+pub using @ir {type Intrinsic}
+
+pub using @build {type IrBuilder}
+
+pub using @orc {type JitSymbol}
+
+pub using @ir {type Linkage}
+
+pub using @capi {type LlvmRuntimeInfo}
+
+pub using @ir {type LlvmType}
+
+pub using @orc {type MemCache}
+
+pub using @ir {type MetaNode}
+
+pub using @ir {type MetaVal}
+
+pub using @ir {type Module}
+
+pub using @capi {type ModuleRef}
+
+pub using @ir {type NamedMeta}
+
+pub using @ir {type Operand}
+
+pub using @ir {type OperandBundle}
+
+pub using @pass {type OptLevel}
+
+pub using @orc {type OrcJit}
+
+pub using @ir {type Param}
+
+pub using @pass {type PassPipeline}
+
+pub using @ir {type PhiEdge}
+
+pub using @build {type PtrVal}
+
+pub using @target {type RelocMode}
+
+pub using @ir {type StructDef}
+
+pub using @ir {type SwitchCase}
+
+pub using @orc {type SymbolTable}
+
+pub using @ir {type SyncScope}
+
+pub using @target {type TargetMachine}
+
+pub using @ir {type ThreadLocal}
+
+pub using @ir {type TypeTable}
+
+pub using @build {type Value}
+
+pub using @ir {type ValueId}
+
+pub using @build {type VecVal}
+
+pub using @verify {type VerifyDiag}
+
+pub using @ir {type Visibility}
+
+pub using @bitcode {trait BitStream}
+
+pub using @pass {trait IrRewrite}
+
+pub using @orc {trait ObjectMemory}
+
+pub using @orc {trait SymbolResolver}
+
+pub using @build {trait ValueFold}
+
+// Traits

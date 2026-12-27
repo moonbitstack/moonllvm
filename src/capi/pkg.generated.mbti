@@ -1,0 +1,98 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonllvm/capi"
+
+import {
+  "moonbitstack/moonllvm/ir",
+}
+
+// Values
+pub fn capi_disasm_raw(Bytes, String, String, String, UInt64, String) -> String
+
+pub fn capi_emit_target_raw(String, String, String, String, Int32, Int32, Int32, Int32, String) -> Bytes
+
+pub fn capi_host_add_addr() -> UInt64
+
+pub fn capi_host_str(Int32, String) -> String
+
+pub fn capi_jit_add_ir(UInt64, String) -> Int32
+
+pub fn capi_jit_call_i32_2(UInt64, Int32, Int32) -> Int32
+
+pub fn capi_jit_call_i64_0(UInt64) -> Int64
+
+pub fn capi_jit_call_i64_1(UInt64, Int64) -> Int64
+
+pub fn capi_jit_call_i64_2(UInt64, Int64, Int64) -> Int64
+
+pub fn capi_jit_create(String) -> UInt64
+
+pub fn capi_jit_define_abs(UInt64, String, UInt64) -> Int32
+
+pub fn capi_jit_dispose(UInt64) -> Unit
+
+pub fn capi_jit_lookup(UInt64, String) -> UInt64
+
+pub fn capi_print_from_bc_raw(Bytes, String) -> String
+
+pub fn capi_run_passes_raw(String, String, String, Bool, Bool, Bool, Bool, String) -> String
+
+pub fn capi_verify_ll_raw(String, String) -> String
+
+pub fn capi_write_bc_raw(String, String) -> Bytes
+
+pub fn import_from_capi(ModuleRef) -> @ir.Module raise CapiError
+
+pub fn loader_target_kind() -> String
+
+pub fn materialize_to_capi(@ir.Module) -> ModuleRef
+
+pub fn native_candidate_libs() -> Array[String]
+
+pub fn print_ir_from_bitcode_capi(Bytes, lib_path? : String) -> String raise CapiError
+
+pub fn probe_llvm(lib_path? : String) -> LlvmRuntimeInfo
+
+pub fn probe_runtime_lib(String) -> (Bool, String, Int32, Int32)
+
+pub fn str_to_utf8(String) -> Bytes
+
+pub fn utf8_to_str(Bytes) -> String
+
+pub fn verify_module_capi(ModuleRef, lib_path? : String) -> Unit raise CapiError
+
+pub fn write_bitcode_capi(ModuleRef, lib_path? : String) -> Bytes
+
+// Errors
+pub(all) suberror CapiError {
+  LlvmUnavailable(String)
+  VerifyFailed(String)
+}
+pub impl Show for CapiError
+
+// Types and methods
+pub struct ContextRef {
+  lib_path : String
+  mut closed : Bool
+}
+pub fn ContextRef::close(Self) -> Unit
+pub fn ContextRef::create(lib_path? : String) -> Self raise CapiError
+
+pub(all) struct LlvmRuntimeInfo {
+  available : Bool
+  target_kind : String
+  lib_path : String
+  version_major : Int32
+  version_minor : Int32
+}
+
+pub struct ModuleRef {
+  name : String
+  ir_text : String
+  bc_bytes : Bytes
+  mut closed : Bool
+}
+pub fn ModuleRef::close(Self) -> Unit
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,46 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonllvm/asm"
+
+import {
+  "moonbitstack/moonllvm/ir",
+  "moonbitstack/moonpsec",
+}
+
+// Values
+pub fn parse_ll(String) -> @ir.Module raise AsmError
+
+pub fn print_ll(@ir.Module) -> String
+
+pub fn tokenize(String) -> Array[Tok]
+
+// Errors
+pub(all) suberror AsmError {
+  Syntax(String, Int32, Int32)
+}
+pub impl Show for AsmError
+
+// Types and methods
+pub(all) struct Tok {
+  kind : TokKind
+  span : @moonpsec.Span
+  line : Int32
+  col : Int32
+}
+
+pub(all) enum TokKind {
+  Ident(String)
+  Global(String)
+  Local(String)
+  AttrRef(String)
+  MetaRef(String)
+  Str(String)
+  Int(String)
+  Float(String)
+  Label(String)
+  Punct(String)
+  Eof
+}
+
+// Type aliases
+
+// Traits

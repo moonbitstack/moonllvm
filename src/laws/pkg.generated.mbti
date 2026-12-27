@@ -1,0 +1,37 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonllvm/laws"
+
+// Values
+pub fn law_addrspace_preserved(Int32) -> Bool
+
+pub fn law_align32_idempotent(Int32) -> Bool
+
+pub fn law_atomic_order_transitive(Int32, Int32, Int32) -> Bool
+
+pub fn law_bitcode_depth_bounded(Int32, Int32) -> Bool
+
+pub fn law_char6_range(Int32) -> Bool
+
+pub fn law_config_merge_idempotent(Int32, Int32) -> Bool
+
+pub fn law_datalayout_align_up(Int32) -> Bool
+
+pub fn law_int_width_clamped(Int32) -> Bool
+
+pub fn law_phi_pred_parity(Int32, Int32) -> Bool
+
+pub fn law_store_size_bound(Int32) -> Bool
+
+pub fn law_struct_fields_nonoverlap(Int32, Int32, Int32) -> Bool
+
+pub fn law_vbr6_single_chunk(Int32) -> Bool
+
+pub fn law_vbr6_two_chunk_split(Int32) -> Bool
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

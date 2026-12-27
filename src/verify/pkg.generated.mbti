@@ -1,0 +1,35 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonllvm/verify"
+
+import {
+  "moonbitstack/moonllvm/ir",
+}
+
+// Values
+pub fn verify_func(@ir.Func) -> Array[VerifyDiag]
+
+pub fn verify_module(@ir.Module) -> Array[VerifyDiag]
+
+// Errors
+
+// Types and methods
+pub struct DomTree {
+  index : Map[String, Int32]
+  labels : Array[String]
+  preds : Array[Array[Int32]]
+  idom : Array[Int32]
+}
+pub fn DomTree::build(@ir.Func) -> Self
+pub fn DomTree::dominates(Self, String, String) -> Bool
+pub fn DomTree::predecessors(Self, String) -> Array[String]
+
+pub(all) struct VerifyDiag {
+  func : String
+  block : String
+  message : String
+}
+pub impl Show for VerifyDiag
+
+// Type aliases
+
+// Traits

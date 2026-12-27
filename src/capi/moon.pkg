@@ -1,0 +1,13 @@
+import {
+  "moonbitstack/moonllvm/ir",
+  "moonbitstack/moonllvm/asm",
+  "moonbitstack/moonllvm/bitcode",
+}
+
+options(
+  "native-stub": [ "llvm_dl.c" ],
+  targets: {
+    "loader.native.mbt": [ "native" ],
+    "loader.other.mbt": [ "wasm", "wasm-gc", "js" ],
+  },
+)
