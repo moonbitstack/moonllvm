@@ -43,12 +43,12 @@ keywords = [
 description = "Pure MoonBit LLVM 21 IR, .ll assembly parser/printer, .bc bitcode codec, DWARF v5 DIBuilder, DataLayout, SSA verifier, and optional zero-hardlink dynamic libLLVM-18..21+ bindings (New PassManager, TargetMachine, ORC v2 LLJIT, MC disassembler)."
 
 import {
-  "moonbitstack/moonknob@0.5.0",
-  "moonbitstack/moonnum@0.7.0",
-  "moonbitstack/moonpsec@0.5.0",
-  "moonbitstack/moonstl@0.8.0",
+  "moonbitstack/moonknob@0.5.1",
+  "moonbitstack/moonnum@0.7.1",
+  "moonbitstack/moonpsec@0.5.1",
+  "moonbitstack/moonstl@0.8.1",
   "moonbitstack/moonvar@0.6.0",
-  "moonbitstack/moonward@0.5.0",
+  "moonbitstack/moonward@0.5.1",
 }
 
 source = "src"
