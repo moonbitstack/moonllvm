@@ -193,9 +193,9 @@ pub(all) struct Inst {
 pub fn Inst::new(
   kind : InstKind,
   ty~ : LlvmType = Void,
-  result~ : ValueId? = None,
+  result? : ValueId,
   name~ : String = "",
-  dbg_loc~ : Int32? = None,
+  dbg_loc? : Int32,
 ) -> Inst {
   { result, name, ty, kind, dbg_loc, }
 }

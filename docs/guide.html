@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>moonllvm Guide</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 8v8h4M14 8l2 8 2-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>moonllvm v0.1.0</span>
+    </a>
+    <nav>
+      <a href="index.html" data-en="Overview" data-zh="概览">Overview</a>
+      <a class="active" href="guide.html" data-en="Guide" data-zh="指南">Guide</a>
+      <a href="api.html" data-en="API" data-zh="接口">API</a>
+      <a href="showcase.html" data-en="Showcase" data-zh="示例">Showcase</a>
+      <a href="https://github.com/moonbitstack/moonllvm" data-en="GitHub" data-zh="仓库">GitHub</a>
+      <button id="theme-btn" type="button">Theme: system</button>
+      <button id="lang-btn" type="button">ZH</button>
+    </nav>
+  </header>
+  <main>
+    <section class="card">
+      <h1 data-en="Getting Started Guide" data-zh="入门指南">Getting Started Guide</h1>
+      <p class="muted" data-en="Progressive walkthrough from installation and IR construction to verification, text/bitcode emission, and optional dynamic libLLVM probing." data-zh="从安装、IR 构建、SSA 校验、文本与位流输出到可选动态 libLLVM 探测的递进指南。">Progressive walkthrough from installation and IR construction to verification, text/bitcode emission, and optional dynamic libLLVM probing.</p>
+    </section>
+
+    <section class="card">
+      <h2 data-en="Install" data-zh="安装">Install</h2>
+      <pre><code>moon add moonbitstack/moonllvm</code></pre>
+      <p class="muted" data-en="All pure-MoonBit subpackages build on wasm, wasm-gc, js, and native with zero hardlink dependency on libLLVM." data-zh="全部纯 MoonBit 子包支持 wasm、wasm-gc、js 与 native 四目标，零硬链依赖 libLLVM。">All pure-MoonBit subpackages build on wasm, wasm-gc, js, and native with zero hardlink dependency on libLLVM.</p>
+    </section>
+
+    <section class="card">
+      <h2 data-en="Build, Verify, Print and Write Bitcode" data-zh="构建、校验、打印与写出位流">Build, Verify, Print and Write Bitcode</h2>
+      <p class="muted" data-en="Create a context and module, emit a typed SSA function with IrBuilder, verify dominators and terminators, then emit .ll text and .bc bitcode bytes." data-zh="创建上下文与模块，用 IrBuilder 生成带类型约束的 SSA 函数，执行支配树与终结指令校验，并输出 .ll 文本与 .bc 位流字节。">Create a context and module, emit a typed SSA function with IrBuilder, verify dominators and terminators, then emit .ll text and .bc bitcode bytes.</p>
+      <pre><code>let ctx = @moonllvm.Context::new()
+let m = ctx.create_module("demo", target_triple="x86_64-unknown-linux-gnu")
+let f = @moonllvm.Func::new("add1", @moonllvm.i32_ty(), [
+  @moonllvm.Param::new(@moonllvm.i32_ty(), name="x"),
+])
+m.add_func(f)
+let entry = f.add_block("entry")
+let b = @moonllvm.IrBuilder::new()
+b.position_at_end(f, entry)
+let sum = b.build_add(
+  @moonllvm.int_val(@moonllvm.Operand::Param(0, "x", @moonllvm.i32_ty())),
+  ctx.i32_const(1),
+  nsw=true,
+)
+b.build_ret(Some(sum.operand()))
+let diags = @moonllvm.verify_module(m)
+let ll = @moonllvm.print_ll(m)
+let bc = @moonllvm.write_bc(m)</code></pre>
+      <p class="muted" data-en="Run the bundled example with:" data-zh="运行内置示例：">Run the bundled example with:</p>
+      <pre><code>moon run src/examples/quickstart --target native</code></pre>
+    </section>
+
+    <section class="card">
+      <h2 data-en="DataLayout ABI Offsets" data-zh="DataLayout ABI 偏移计算">DataLayout ABI Offsets</h2>
+      <p class="muted" data-en="Compute target struct field offsets purely in MoonBit without loading a native library." data-zh="无需加载原生库，直接在纯 MoonBit 中计算目标平台结构体字段偏移。">Compute target struct field offsets purely in MoonBit without loading a native library.</p>
+      <pre><code>let x64 = @moonllvm.DataLayout::x86_64_linux()
+let offsets = x64.struct_offsets(
+  [@moonllvm.i8_ty(), @moonllvm.i32_ty(), @moonllvm.i8_ty(), @moonllvm.i64_ty()],
+  false,
+)
+// [0, 4, 8, 16]</code></pre>
+    </section>
+
+    <section class="card">
+      <h2 data-en="Round-Trip Parsing and Debug Records" data-zh="往返解析与调试记录">Round-Trip Parsing and Debug Records</h2>
+      <p class="muted" data-en="Parse .ll assembly back into an IR module via @asm.parse_ll, decode bitcode via @bitcode.parse_bc, and attach DWARF v5 metadata and #dbg_value/#dbg_declare records via @debug.DiBuilder." data-zh="使用 @asm.parse_ll 解析 .ll 汇编文本，用 @bitcode.parse_bc 解码位流，用 @debug.DiBuilder 附加 DWARF v5 元数据与 #dbg_value/#dbg_declare 记录。">Parse .ll assembly back into an IR module via @asm.parse_ll, decode bitcode via @bitcode.parse_bc, and attach DWARF v5 metadata and #dbg_value/#dbg_declare records via @debug.DiBuilder.</p>
+      <pre><code>let parsed = @asm.parse_ll(ll)
+let round_trip = @bitcode.parse_bc(bc)</code></pre>
+    </section>
+
+    <section class="card">
+      <h2 data-en="Optional Runtime libLLVM Probing" data-zh="可选运行期 libLLVM 探测">Optional Runtime libLLVM Probing</h2>
+      <p class="muted" data-en="When running on native with a system libLLVM installed, probe availability dynamically before creating a PassPipeline, TargetMachine, or ORC v2 LLJIT." data-zh="在装有系统 libLLVM 的 native 环境中，先动态探测可用性，再创建 PassPipeline、TargetMachine 或 ORC v2 LLJIT。">When running on native with a system libLLVM installed, probe availability dynamically before creating a PassPipeline, TargetMachine, or ORC v2 LLJIT.</p>
+      <pre><code>let info = @moonllvm.probe_llvm()
+println(
+  "libLLVM available=\{info.available} version=\{info.version_major}.\{info.version_minor}",
+)</code></pre>
+    </section>
+
+    <section class="card">
+      <h2 data-en="Conformance and Formal Proofs" data-zh="一致性与形式化证明">Conformance and Formal Proofs</h2>
+      <p class="muted" data-en="Verify IR behavior against system LLVM CLI tools (llvm-as, llvm-dis, opt) and prove the 13 algebraic and layout laws in src/laws with Z3." data-zh="对照系统 LLVM 命令行工具（llvm-as、llvm-dis、opt）校验 IR 行为，并用 Z3 证明 src/laws 中的 13 条形式化定律。">Verify IR behavior against system LLVM CLI tools (llvm-as, llvm-dis, opt) and prove the 13 algebraic and layout laws in src/laws with Z3.</p>
+      <pre><code>python3 scripts/verify_llvm_cli.py
+moon prove src/laws</code></pre>
+    </section>
+  </main>
+  <footer>moonbitstack/moonllvm · Apache-2.0</footer>
+  <script src="main.js"></script>
+</body>
+</html>

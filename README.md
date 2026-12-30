@@ -19,6 +19,13 @@ Pure MoonBit LLVM 21 IR, `.ll` assembly parser/printer, `.bc` bitcode codec, DWA
 | `orc` | `ORC v2 LLJIT`, `SymbolResolver`, `ObjectMemory` |
 | `laws` | 13 Z3-proved `moon prove` formal laws |
 
+## Conformance
+
+CI runs a dedicated `conformance` job on `ubuntu-26.04` against system LLVM tools and Z3:
+
+- `python3 scripts/verify_llvm_cli.py`: assembles sample LLVM IR with `llvm-as`, round-trips through `llvm-dis`, validates with `opt -passes=verify`, and verifies `opt -passes=default<O3>` folds the memory round-trip to `ret i64 42`.
+- `moon prove src/laws`: proves the 13 formal laws in `src/laws` with Z3.
+
 ## License
 
 Apache-2.0

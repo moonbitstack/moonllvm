@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 
+def read_version() -> str:
+    m = re.search(r'^version\s*=\s*"([^"]+)"', (ROOT / "moon.mod").read_text(encoding="utf-8"), re.M)
+    return m.group(1) if m else "0.0.0"
+
 def main():
-    page = """<!doctype html>
+    version = read_version()
+    page = f"""<!doctype html>
 <html lang="en" data-theme="system">
 <head>
   <meta charset="utf-8">
@@ -15,11 +21,13 @@ def main():
 </head>
 <body>
   <header>
-    <a class="brand" href="index.html"><span>moonllvm v0.0.1</span></a>
+    <a class="brand" href="index.html"><span>moonllvm v{version}</span></a>
     <nav>
       <a href="index.html" data-en="Overview" data-zh="概览">Overview</a>
+      <a href="guide.html" data-en="Guide" data-zh="指南">Guide</a>
       <a href="api.html" data-en="API" data-zh="接口">API</a>
       <a class="active" href="showcase.html" data-en="Showcase" data-zh="示例">Showcase</a>
+      <a href="https://github.com/moonbitstack/moonllvm" data-en="GitHub" data-zh="仓库">GitHub</a>
       <button id="theme-btn" type="button">Theme: system</button>
       <button id="lang-btn" type="button">ZH</button>
     </nav>

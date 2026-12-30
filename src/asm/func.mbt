@@ -169,7 +169,7 @@ fn Parser::parse_func(
                 @ir.Inst::new(
                   @ir.Bin(bop, { nsw, nuw, exact, }, @ir.FastMath::none(), a, b),
                   ty~,
-                  result=Some(id),
+                  result=id,
                   name=lhs_name,
                 ),
               )

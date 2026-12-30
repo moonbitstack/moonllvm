@@ -315,7 +315,7 @@ pub(all) struct Global {
   init : Const?
   attrs : AttrSet
 }
-pub fn Global::new(String, LlvmType, init? : Const?, is_constant? : Bool, linkage? : Linkage, addrspace? : Int32, align? : Int32) -> Self
+pub fn Global::new(String, LlvmType, init? : Const, is_constant? : Bool, linkage? : Linkage, addrspace? : Int32, align? : Int32) -> Self
 
 pub(all) enum ICmpPred {
   Eq
@@ -352,7 +352,7 @@ pub(all) struct Inst {
   kind : InstKind
   dbg_loc : Int32?
 }
-pub fn Inst::new(InstKind, ty? : LlvmType, result? : ValueId?, name? : String, dbg_loc? : Int32?) -> Self
+pub fn Inst::new(InstKind, ty? : LlvmType, result? : ValueId, name? : String, dbg_loc? : Int32) -> Self
 
 pub(all) enum InstKind {
   Ret(Operand?)

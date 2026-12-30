@@ -4,7 +4,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
-REQUIRED = ["index.html", "api.html", "showcase.html", "style.css", "main.js", "skills/moonllvm/SKILL.md"]
+REQUIRED = ["index.html", "guide.html", "api.html", "showcase.html", "style.css", "main.js", "skills/moonllvm/SKILL.md"]
 
 def main():
     errors = []

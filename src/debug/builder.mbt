@@ -148,7 +148,7 @@ pub fn DiBuilder::emit_dbg_value(
         loc_meta: loc.id,
       }),
       ty=@ir.Void,
-      dbg_loc=Some(loc.id),
+      dbg_loc=loc.id,
     ),
   )
 }
@@ -171,7 +171,7 @@ pub fn DiBuilder::emit_dbg_declare(
         loc_meta: loc.id,
       }),
       ty=@ir.Void,
-      dbg_loc=Some(loc.id),
+      dbg_loc=loc.id,
     ),
   )
 }

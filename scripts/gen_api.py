@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
 import html
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 SRC = ROOT / "src"
+
+def read_version() -> str:
+    m = re.search(r'^version\s*=\s*"([^"]+)"', (ROOT / "moon.mod").read_text(encoding="utf-8"), re.M)
+    return m.group(1) if m else "0.0.0"
 
 def collect_decls(mbti: Path):
     lines = []
@@ -17,6 +22,7 @@ def collect_decls(mbti: Path):
     return lines
 
 def main():
+    version = read_version()
     sections = []
     total = 0
     for mbti in sorted(SRC.rglob("pkg.generated.mbti")):
@@ -38,11 +44,13 @@ def main():
 </head>
 <body>
   <header>
-    <a class="brand" href="index.html"><span>moonllvm v0.0.1</span></a>
+    <a class="brand" href="index.html"><span>moonllvm v{version}</span></a>
     <nav>
       <a href="index.html" data-en="Overview" data-zh="概览">Overview</a>
+      <a href="guide.html" data-en="Guide" data-zh="指南">Guide</a>
       <a class="active" href="api.html" data-en="API" data-zh="接口">API</a>
       <a href="showcase.html" data-en="Showcase" data-zh="示例">Showcase</a>
+      <a href="https://github.com/moonbitstack/moonllvm" data-en="GitHub" data-zh="仓库">GitHub</a>
       <button id="theme-btn" type="button">Theme: system</button>
       <button id="lang-btn" type="button">ZH</button>
     </nav>

@@ -8,11 +8,13 @@
 </head>
 <body>
   <header>
-    <a class="brand" href="index.html"><span>moonllvm v0.0.1</span></a>
+    <a class="brand" href="index.html"><span>moonllvm v0.1.0</span></a>
     <nav>
       <a href="index.html" data-en="Overview" data-zh="概览">Overview</a>
+      <a href="guide.html" data-en="Guide" data-zh="指南">Guide</a>
       <a class="active" href="api.html" data-en="API" data-zh="接口">API</a>
       <a href="showcase.html" data-en="Showcase" data-zh="示例">Showcase</a>
+      <a href="https://github.com/moonbitstack/moonllvm" data-en="GitHub" data-zh="仓库">GitHub</a>
       <button id="theme-btn" type="button">Theme: system</button>
       <button id="lang-btn" type="button">ZH</button>
     </nav>
@@ -261,13 +263,13 @@ pub fn Func::iter(Self) -&gt; Iter[Block]
 pub fn Func::new(String, LlvmType, Array[Param], vararg? : Bool, linkage? : Linkage, call_conv? : CallConv) -&gt; Self
 pub fn Func::sig(Self) -&gt; LlvmType
 pub(all) struct Global {
-pub fn Global::new(String, LlvmType, init? : Const?, is_constant? : Bool, linkage? : Linkage, addrspace? : Int32, align? : Int32) -&gt; Self
+pub fn Global::new(String, LlvmType, init? : Const, is_constant? : Bool, linkage? : Linkage, addrspace? : Int32, align? : Int32) -&gt; Self
 pub(all) enum ICmpPred {
 pub fn ICmpPred::to_ll(Self) -&gt; String
 pub(all) struct IFunc {
 pub(all) struct InlineAsm {
 pub(all) struct Inst {
-pub fn Inst::new(InstKind, ty? : LlvmType, result? : ValueId?, name? : String, dbg_loc? : Int32?) -&gt; Self
+pub fn Inst::new(InstKind, ty? : LlvmType, result? : ValueId, name? : String, dbg_loc? : Int32) -&gt; Self
 pub(all) enum InstKind {
 pub fn InstKind::is_dbg_record(Self) -&gt; Bool
 pub fn InstKind::is_phi(Self) -&gt; Bool

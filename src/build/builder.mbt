@@ -39,7 +39,7 @@ fn IrBuilder::emit(
     return @ir.Const(@ir.Undef(@ir.Void))
   }
   let id = func.fresh_id()
-  blk.push(@ir.Inst::new(kind, ty~, result=Some(id), name~))
+  blk.push(@ir.Inst::new(kind, ty~, result=id, name~))
   @ir.Local(id, ty)
 }
 

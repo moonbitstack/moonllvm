@@ -49,7 +49,7 @@ pub(all) struct Global {
 pub fn Global::new(
   name : String,
   value_ty : LlvmType,
-  init~ : Const? = None,
+  init? : Const,
   is_constant~ : Bool = false,
   linkage~ : Linkage = External,
   addrspace~ : Int32 = 0,

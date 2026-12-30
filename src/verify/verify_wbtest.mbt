@@ -18,7 +18,7 @@ test "valid function passes verifier" {
         @ir.Const(@ir.Const::i32(1)),
       ),
       ty=@ir.i32_ty(),
-      result=Some(id),
+      result=id,
     ),
   )
   b.push(@ir.Inst::new(@ir.Ret(Some(@ir.Local(id, @ir.i32_ty())))))
@@ -39,7 +39,7 @@ test "missing terminator and phi parity caught" {
         { val: @ir.Const(@ir.Const::i32(2)), block: "ghost", },
       ]),
       ty=@ir.i32_ty(),
-      result=Some(p),
+      result=p,
     ),
   )
   let diags = verify_func(f)
