@@ -19,9 +19,16 @@ PKGS = [
     ("laws", "13 Z3-proved moon prove formal laws"),
 ]
 
+def read_version():
+    import re
+    text = (ROOT / "moon.mod").read_text(encoding="utf-8")
+    m = re.search(r'"version"\s*:\s*"([^"]+)"', text)
+    return m.group(1) if m else "0.0.1"
+
 def main():
     DOCS.mkdir(parents=True, exist_ok=True)
-    sheet = {"name": "moonllvm", "version": "0.0.1", "packages": len(PKGS)}
+    version = read_version()
+    sheet = {"name": "moonllvm", "version": version, "packages": len(PKGS)}
     (DOCS / "sheet.json").write_text(json.dumps(sheet, indent=2) + "\n", encoding="utf-8")
     rows = "\n".join(
         f"<tr><td><code>{p}</code></td><td>{d}</td></tr>" for p, d in PKGS
@@ -38,12 +45,14 @@ def main():
   <header>
     <a class="brand" href="index.html">
       <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 8v8h4M14 8l2 8 2-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>moonllvm v0.0.1</span>
+      <span>moonllvm v{version}</span>
     </a>
     <nav>
       <a class="active" href="index.html" data-en="Overview" data-zh="概览">Overview</a>
+      <a href="guide.html" data-en="Guide" data-zh="指南">Guide</a>
       <a href="api.html" data-en="API" data-zh="接口">API</a>
       <a href="showcase.html" data-en="Showcase" data-zh="示例">Showcase</a>
+      <a href="https://github.com/moonbitstack/moonllvm" data-en="GitHub" data-zh="仓库">GitHub</a>
       <button id="theme-btn" type="button">Theme: system</button>
       <button id="lang-btn" type="button">ZH</button>
     </nav>
